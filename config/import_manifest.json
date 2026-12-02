@@ -1,0 +1,13 @@
+{
+  "imports": [
+    {
+      "name": "notion",
+      "source": "antigravity",
+      "importedAt": "2026-12-02T20:41:59Z",
+      "components": [
+        "skills",
+        "mcpServers"
+      ]
+    }
+  ]
+}

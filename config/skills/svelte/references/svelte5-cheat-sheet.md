@@ -1,18 +1,20 @@
-# Svelte 5 Deep Reactivity & Syntax Cheat Sheet
+# Svelte 5 Core Reactivity & Syntax Reference
 
-## Core Runes Reference
+## Core Runes
 
 ### `$state`, `$state.raw`, & `$state.snapshot`
 
-- `$state(initialValue)`: Creates fine-grained, deeply reactive state proxies. Mutating inner properties of objects/arrays triggers targeted UI updates.
-- `$state.raw(initialValue)`: Creates shallow reactive state. Updates trigger ONLY on reassignment (`value = newObj`), avoiding proxy overhead for large immutable payloads.
-- `$state.snapshot(state)`: Returns an unproxied, deep clone of a state object for safe external mutation or serialization.
+- `$state(initialValue)`: Deeply reactive proxy for objects and arrays; mutating nested properties triggers targeted UI updates. Use plain variables for values that do not drive UI/effects.
+- `$state.raw(initialValue)`: Shallow reactive state that triggers only on reassignment (`value = newObj`), avoiding proxy overhead for large immutable payloads (e.g., API responses).
+- `$state.snapshot(state)`: Returns an unproxied deep clone for external serialization or passing to non-reactive APIs.
+- **Collections**: Never wrap native `Map` or `Set` in `$state()`; import `SvelteMap` / `SvelteSet` from `"svelte/reactivity"`.
 
 ### `$derived` & Direct Reassignment
 
-- `$derived(expression)`: Synchronous computed signal that updates automatically when dependency signals mutate.
-- `$derived.by(() => { ... })`: Used when computed logic requires multiple statements, loops, or local variables.
-- **Direct Reassignment**: Derived state can be directly reassigned for features like optimistic UI. The assigned value persists until any dependency of the original `$derived` expression updates, at which point it automatically resets to the computed value:
+- `$derived(expression)`: Synchronous computed signal (takes an expression, not a function).
+- `$derived.by(() => { ... })`: For multi-statement computations, loops, or local variables.
+- **Shallow Return Value**: Objects or arrays returned from `$derived` are **not** made deeply reactive. Wrap with `$state` inside `$derived.by` only in rare cases needing nested mutation.
+- **Writable Deriveds**: Derived values can be reassigned directly (e.g., optimistic UI). The override persists until any upstream dependency changes, at which point it resets:
 
   ```svelte
   <script lang="ts">
@@ -20,7 +22,7 @@
     let likes = $derived(post.likes);
 
     async function handleLike() {
-      likes += 1; // Optimistic update
+      likes += 1;
       try { await post.like(); } catch { likes -= 1; }
     }
   </script>
@@ -28,53 +30,37 @@
 
 ### `$effect`, `$effect.pre`, & `$inspect`
 
-- `$effect(() => { ... })`: Runs side-effects (canvas drawing, DOM measurements, network requests). Do not mutate state inside effects.
-- `$effect.pre(() => { ... })`: Executes side-effects *before* DOM updates are flushed to the document.
-- `$inspect(value)`: Console logs reactive changes during development. Returns `.with((type, val) => ...)` for custom logging.
-- `$inspect.trace(label)`: Must be the first statement in a function body to print which reactive dependencies caused an effect or derivation to re-run.
+- `$effect(() => { ... })`: Escape hatch for DOM/external side-effects. Do not mutate state inside effects, and **never** wrap `$effect` in `if (browser)` (effects never run during SSR).
+- `$effect.pre(() => { ... })`: Runs *before* DOM updates are flushed.
+- `$inspect(value)`: Dev-only logger (noop in production) with `.with((type, ...vals) => ...)`.
+- `$inspect.trace(label?)` (`5.14+`): Must be the first statement of an `$effect` or `$derived.by` body to log which reactive dependency triggered re-execution.
 
 ### `$props`, `$props.id()`, & `$bindable`
 
-- `$props()`: Declares component inputs.
-- `$props.id()`: Generates a unique, deterministic ID string for the component instance (e.g., for linking form labels to inputs):
+- **Treat Props as Reactive**: Values derived from props must use `$derived(...)`, never plain `let x = prop`:
 
-```svelte
-<script lang="ts">
-  const uid = $props.id();
-</script>
-<label for="{uid}-input">Name</label>
-<input id="{uid}-input" type="text" />
-```
+  ```ts
+  let { type } = $props();
+  let color = $derived(type === "danger" ? "red" : "green"); // Updates if `type` changes
+  ```
 
-- `$bindable(defaultVal)`: Marks a prop as eligible for two-way binding (`bind:value`).
+- `$props.id()`: Generates a unique, SSR-safe ID per component instance (`const uid = $props.id()`).
+- `$bindable(defaultVal)`: Marks a prop eligible for two-way binding (`bind:value`).
 
 ---
 
-## Native Object Syntax for `class` Directives
+## Global Events & `#key` Cost
 
-Svelte 5 natively supports objects for the `class` attribute, toggling keys based on truthy boolean values:
-
-```svelte
-<script lang="ts">
-  let { isActive = false, isDanger = false } = $props();
-</script>
-
-<div class={{
-  "btn-base": true,
-  "bg-amber-500 text-black": isActive,
-  "border-red-500 text-red-500": isDanger
-}}>
-  Status
-</div>
-```
+- **Global Listeners**: Use `<svelte:window onkeydown={...} />` and `<svelte:document onvisibilitychange={...} />` instead of `onMount` or `$effect`.
+- **`#key` Warning**: `{#key expr}` destroys and remounts its entire subtree when `expr` changes. Use it only when intentional remounting/transitions are required — never to force child `<script>` logic to re-run (use `$derived` instead).
 
 ---
 
-## Keyed Each Blocks & Function Bindings
+## Keyed `{#each}` & Function Bindings
 
 ### Keyed `{#each}` Blocks
 
-Always provide a unique key expression (prefer IDs over indexes) to allow surgical insertion and removal of DOM nodes:
+Always supply a unique primitive key (prefer IDs over array indexes):
 
 ```svelte
 {#each items as item (item.id)}
@@ -82,47 +68,80 @@ Always provide a unique key expression (prefer IDs over indexes) to allow surgic
 {/each}
 ```
 
-### Function Bindings (`bind:property={get, set}`)
+- **Destructuring vs. Mutation**: Avoid destructuring (`{#each items as { id, count } (id)}`) if you need to mutate or bind (`bind:value={item.count}`). Keep `item` intact.
 
-Allows explicit validation and transformation during two-way binding:
+### Function Bindings (`bind:property={get, set}`) (`5.9.0+`)
 
 ```svelte
 <input bind:value={() => value, (v) => (value = v.toLowerCase())} />
-```
-
-For read-only dimension bindings, set the `get` function to `null`:
-
-```svelte
 <div bind:clientWidth={null, (w) => (width = w)}></div>
 ```
 
 ---
 
-## Snippets vs Slots
+## Styling & Tailwind Boundary
 
-Snippets replace `<slot>` mechanics with typed markup blocks:
+- **Dynamic `class` Syntax**: Use native object or array syntax (`class={{ active: is_active }}` or `class={['base', is_active && 'active']}`), never `clsx` or `cn()`.
+- **Static Design Tokens**: Defer `@theme` tokens, OKLCH palettes, and utility styling to `/tailwind`.
+- **Runtime JS CSS Variables**: Use `style:--columns={columns}` for dynamic JS values in `<style>`, and `<Child --color="red" />` to theme child components via CSS custom properties.
+- **Third-Party Overrides**: When custom properties are unavailable (e.g., library components), scope overrides with block `:global`:
 
-```svelte
-{#snippet header(title: string)}
-  <header><h1>{title}</h1></header>
-{/snippet}
-
-{@render header("System Overview")}
-```
+  ```svelte
+  <div><ThirdPartyChild /></div>
+  <style>
+    div :global {
+      h1 { color: red; }
+    }
+  </style>
+  ```
 
 ---
 
-## Migration Matrix
+## Context (`createContext`) vs. Module State
 
-| Legacy Svelte 4 Pattern          | Modern Svelte 5 Replacement                             |
-| -------------------------------- | ------------------------------------------------------- |
-| `export let title = "Default"`   | `let { title = "Default" } = $props()`                  |
-| `$: double = count * 2`          | `let double = $derived(count * 2)`                      |
-| `$: { console.log(count); }`     | `$effect(() => { console.log(count); })`                |
-| `<slot name="header" />`         | `{#snippet header()}` + `{@render header()}`            |
-| `on:click={handleClick}`         | `onclick={handleClick}`                                 |
-| `createEventDispatcher()`        | Callback function props (`let { onsubmit } = $props()`) |
-| `<svelte:component this={Comp}>` | `<Comp />`                                              |
-| `writable(0)` / `readable()`     | Classes with `$state` fields in `.svelte.ts`            |
-| Custom ID counters               | `$props.id()`                                           |
-| `class:active={isActive}`        | `class={{ "active": isActive }}`                        |
+- In SSR apps (e.g., SvelteKit), avoid exporting mutable module-level `$state` singletons that could leak across user requests.
+- Prefer `createContext` (`5.40+`) over `setContext`/`getContext` for key-free type safety:
+
+  ```ts
+  import { createContext } from "svelte";
+  export const [getUserContext, setUserContext] = createContext<User>();
+  ```
+
+---
+
+## Snippets & `{@render}`
+
+- **Scope & Parameters**: Snippets are lexically scoped to their siblings/children and support defaults and destructuring (no rest `...args` parameters). Top-level snippets are accessible inside `<script>`.
+- **Recursive Snippets**: Snippets may call themselves or sibling snippets (`{@render countdown(n - 1)}`).
+- **Explicit vs. Implicit Props**: Pass snippets explicitly (`<Table {header} {row} />`) or declare `{#snippet header()}` directly inside `<Table>...</Table>`. Non-snippet inner markup becomes the implicit `children` prop (avoid naming unrelated props `children`).
+- **Optional & Dynamic Rendering**: Use `{@render children?.()}`, `{#if children}...{:else}...{/if}`, or `{@render (cond ? a : b)()}`.
+- **Typing & Generics**: Type snippets with `Snippet<[Arg1, Arg2]>` and `<script lang="ts" generics="T">`:
+
+  ```svelte
+  <script lang="ts" generics="T">
+    import type { Snippet } from "svelte";
+    let { data, row }: { data: T[]; row: Snippet<[T]> } = $props();
+  </script>
+  ```
+
+- **Exporting Snippets (`5.5.0+`)**: Top-level snippets that do not reference component `<script>` state can be exported from `<script module>`.
+- **Programmatic Snippets**: Use `createRawSnippet` for advanced imperative DOM cases.
+
+---
+
+## Svelte 4 -> Svelte 5 Migration Matrix
+
+| Legacy Svelte 4 Pattern | Modern Svelte 5 Replacement |
+| :--- | :--- |
+| `export let title = "Default"` / `$$props` / `$$restProps` | `let { title = "Default", ...rest } = $props()` |
+| `$: double = count * 2` | `let double = $derived(count * 2)` |
+| `$: { console.log(count); }` | `$effect(() => { console.log(count); })` |
+| `<slot name="header" />` / `$$slots` / `<svelte:fragment>` | `{#snippet header()}` + `{@render header()}` |
+| `on:click={handleClick}` | `onclick={handleClick}` |
+| `createEventDispatcher()` | Callback props (`let { onsubmit } = $props()`) |
+| `<svelte:component this={Comp} />` | `<Comp />` |
+| `<svelte:self />` | `import Self from "./ThisComponent.svelte"` + `<Self />` |
+| `writable(0)` / `readable()` | `.svelte.ts` / `.svelte.js` `$state` class (or `createContext`) |
+| `use:action` | `{@attach ...}` (or `fromAction` wrapper) |
+| `class:active={isActive}` | `class={{ active: isActive }}` |
+| Custom ID counters | `$props.id()` |

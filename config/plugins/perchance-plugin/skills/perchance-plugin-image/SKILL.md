@@ -9,10 +9,7 @@ description: >-
   use `perchance-plugin-text` instead.
 ---
 
-# Image Generation Technical Specification & Usage Guide
-
-> **Persona: Sovereign Visualist**  
-> *"I craft visual reality through deterministic prompt mechanics and precise sensory rendering within the Perchance image engine."*
+# Image Generation Technical Specification
 
 ```pjs
 generateImage = {import:text-to-image-plugin}

@@ -35,14 +35,37 @@
       }
     },
     "modern-web-guidance-plugin": {
+      "installProvenance": {
+        "installedAt": "2026-11-30T22:48:21.255838800Z"
+      },
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/modern-web-guidance-plugin",
         "marketplace": "antigravity-plugins-official",
-        "version": "1.0.1"
+        "version": "1.0.3"
+      }
+    },
+    "notion": {
+      "installProvenance": {
+        "installedAt": "2026-12-02T05:48:58.059553200Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/notion",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "0.1.0-agy.287cc5f2"
       }
     },
     "perchance-plugin": {
       "enabled": true
+    },
+    "vercel-plugin": {
+      "installProvenance": {
+        "installedAt": "2026-12-02T16:43:34.589951500Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/vercel-plugin",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "0.57.0-agy.1246ba50"
+      }
     }
   },
   "userSettings": {

@@ -12,19 +12,9 @@ description: >-
 
 # Perchance Platform & DSL Specification
 
+> Read [PITFALLS.md](./PITFALLS.md) before authoring `.pjs` lists, square blocks `[...]`, or `$meta.dynamic` functions.
+
 Authoritative reference for Perchance platform semantics, compilation invariants, execution order, `$meta.dynamic`, and auxiliary plugins.
-
----
-
-## 1.0 Empirical Pitfalls & Scar Tissue
-
-| Trigger                         | Wrong Behavior                                                                                   | Correct Behavior                                                                                                                                   |
-| :------------------------------ | :----------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **HTML in Square Blocks**       | Putting raw HTML tags inside `[...]` blocks in the HTML panel: `[p = "<p>hi</p>"]`.              | `innerHTML` parses before square blocks. Raw `<` breaks the template. Build markup in the lists panel or use `\u003c` unicode escapes.             |
-| **Comma-Command `if/else`**     | Appending `if/else` after a comma in the same block: `[a = 1, if (a) { "yes" }]`.                | **Engine bug**: `if/else` cannot follow a comma-command in the same block. Split into separate blocks: `[a = 1][if (a) { "yes" }]`.                |
-| **Re-Randomizing Picks**        | Storing `[f = fruit.selectOne]` and expecting `[f]` to remain stable across evaluations.         | `selectOne` does not freeze random sub-items. Always use `[f = fruit.evaluateItem]` to evaluate and freeze a selection.                            |
-| **DOM ID / List Shadowing**     | Giving an HTML element an `id` that matches a top-level list name (e.g. `<div id="character">`). | Element IDs become window globals and shadow list names in expressions, leading to silent calculation errors or `[object HTMLDivElement]` strings. |
-| **`$meta.dynamic` Scope Leaks** | Accessing `root`, `window`, top-level lists, or `document` inside `$meta.dynamic`.               | Dynamic metadata runs in an isolated server compartment. Read ONLY `inputs.urlParams` and inline all helper mappings.                              |
 
 ---
 

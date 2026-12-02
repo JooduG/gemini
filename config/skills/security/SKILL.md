@@ -5,7 +5,7 @@ description: >-
   reporting. Use when threat modeling trust boundaries, sanitizing untrusted inputs,
   preventing XSS/SQLi/traversal, handling secrets, or writing security audit reports.
   Do NOT use for general architectural refactoring (use `refactor`), Supabase RLS
-  policies (use `dev-supabase`), or browser sanitization/passkey APIs alone (delegate
+  policies (use `dev-database`), or browser sanitization/passkey APIs alone (delegate
   web platform guides to `modern-web-guidance`).
 ---
 

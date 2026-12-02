@@ -9,7 +9,9 @@ description: >-
   `upload-plugin` or `kv-plugin` storage — use `perchance-storage` instead.
 ---
 
-# Perchance Server Plugin — Technical Specification & Operating Manual
+# Perchance Server Plugin — Technical Specification
+
+> Read [PITFALLS.md](./PITFALLS.md) before writing `<script type="text/x-server-plugin">` handlers or binary `state` layouts.
 
 The Perchance Server Plugin (`server-plugin`) enables realtime multiplayer, WebSocket RPC, persistent binary server state, and background server jobs without external infrastructure.
 
@@ -33,18 +35,6 @@ createServerSocket = {import:server-plugin}
   self.onclose = ({conn, code, reason, wasClean}) => {};
 </script>
 ```
-
----
-
-## 1.0 Empirical Pitfalls & Scar Tissue
-
-| Trigger                           | Wrong Behavior                                                                   | Correct Behavior                                                                                                                                              |
-| :-------------------------------- | :------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`async` / `Promise` on Server** | Writing `async function`, `fetch()`, or `setTimeout()` inside the server script. | Server execution is **strictly synchronous**. Absolutely zero promises, timers, or network calls inside handlers. Use `jobs.*` for async work.                |
-| **Decoding Entire 50MB `state`**  | Running `JSON.parse` or decoding all of `state` per event/reconnection.          | Touch only bounded byte offsets via `DataView`. Full-buffer iteration causes CPU timeouts (50 ms limit) and kills the server.                                 |
-| **Storing `conn.id` in `state`**  | Persisting connection IDs across hibernations or restarts.                       | Sockets close with code `1012` on server restarts. Store records by persistent user key or author identity, never ephemeral connection IDs.                   |
-| **Mid-Write Server Timeout**      | Writing length/count header before payload bytes.                                | **Write payload data first, commit version/length pointer last**. Partial writes from mid-handler timeouts will corrupt state if headers advance prematurely. |
-| **Quarantine Trigger (`4429`)**   | Looping reconnects on repeated `1011` server crashes.                            | Honor retry delays on `4429`. Fix handler crashes and timeout bottlenecks in the local emulator first before deploying.                                       |
 
 ---
 

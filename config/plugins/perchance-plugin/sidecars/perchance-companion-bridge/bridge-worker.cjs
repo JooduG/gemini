@@ -16,7 +16,7 @@ const path = require('node:path');
 
 const Dev = require('../../scripts/dev-core.cjs');
 
-const VERSION = '1.0.0';
+const VERSION = '3.0.0';
 const SUPPORTED = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const MAX_BODY = 6 * 1048576;
 const CLIENT_TTL = 45000;

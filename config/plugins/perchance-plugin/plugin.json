@@ -1,15 +1,15 @@
 {
   "name": "perchance-plugin",
   "displayName": "Perchance Platform & Automation Suite",
-  "version": "2.0.0",
-  "description": "End-to-end Perchance.org development, AST static analysis, live Playwright & Companion Bridge editor automation, multiplayer server-plugin, storage, and AI text/image generation.",
+  "version": "3.0.0",
+  "description": "End-to-end Perchance.org development, Perchance Studio MCP App, AST static analysis, live Playwright & Companion Bridge automation, single-file deployment, and domain runtime specs.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Antigravity Engineering"
   },
   "suggestedPrompts": [
-    "Pull and run static AST analysis on my Perchance generator",
-    "Deploy dist/index.html to my Perchance generator via the Companion Bridge",
-    "Audit my Perchance server-plugin script for synchronous sandbox compliance"
+    "Open Perchance Studio to inspect connected browser tabs and local mirrors",
+    "Pull and run AST static analysis on my Perchance generator",
+    "Verify bundle size and deploy dist/index.html to my Perchance generator"
   ]
 }

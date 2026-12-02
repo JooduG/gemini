@@ -1,9 +1,10 @@
-import { setContext, getContext, flushSync } from "svelte";
+import { createContext, flushSync } from "svelte";
+import { SvelteMap } from "svelte/reactivity";
 
 class PortalRegistry {
-  #nodes = $state<Map<string, HTMLElement>>(new Map());
-  #limboContainers = $state<Map<string, HTMLElement>>(new Map());
-  #layoutTargets = $state<Map<string, string>>(new Map());
+  #nodes = new SvelteMap<string, HTMLElement>();
+  #limboContainers = new SvelteMap<string, HTMLElement>();
+  #layoutTargets = new SvelteMap<string, string>();
 
   registerNode(id: string, node: HTMLElement, limboContainer: HTMLElement) {
     this.#nodes.set(id, node);
@@ -20,7 +21,7 @@ class PortalRegistry {
   }
 
   getCurrentTarget(id: string): string {
-    return this.#layoutTargets.get(id) || "";
+    return this.#layoutTargets.get(id) ?? "";
   }
 
   getNodeReference(id: string): HTMLElement | undefined {
@@ -52,14 +53,14 @@ class PortalRegistry {
   }
 }
 
-const REGISTRY_SYMBOL = Symbol("PORTAL_REGISTRY");
+const [getRegistry, setRegistry] = createContext<PortalRegistry>();
 
 export function initPortalRegistry(): PortalRegistry {
   const registry = new PortalRegistry();
-  setContext(REGISTRY_SYMBOL, registry);
+  setRegistry(registry);
   return registry;
 }
 
 export function usePortalRegistry(): PortalRegistry {
-  return getContext<PortalRegistry>(REGISTRY_SYMBOL);
+  return getRegistry();
 }

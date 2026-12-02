@@ -56,6 +56,12 @@ Clean, merge, and upgrade the extracted atoms before deciding where they live:
    - Collapse near-identical functions into a single reusable helper by parameterizing the differences or using a uniform mapping/lookup table instead of `if/elif` special cases or copy-pasted variants.
    - Consolidate single-caller helpers or scattered companion utilities that belong together.
    - Inline speculative single-use wrappers that add indirection without value.
+   - **Single-Table / Data-Over-Adapters Pattern**: When a domain entity or schema has multiple parallel maps, per-field helpers, or split UI/prompt/validation strings:
+     - Flatten nested objects into one canonical `deep_freeze` table and derive key lists from it (eliminate dot-path traversal helpers and per-field duplicate functions).
+     - Co-locate all per-field concerns (quotas/floors, merge semantics, validation, sanitization) on the table entry instead of separate config maps.
+     - Extract universal format/syntax rules once and share a single specialized `description` across UI placeholders, tooltips, validation errors, and LLM prompts.
+     - Rename UI/implementation jargon to domain terms (`substance` over `column`, `summary` over `description.description`, clean unquoted keys over quoted strings).
+     - Delete single-caller (`< 3`) adapters and legacy alias layers rather than preserving indirection.
 2. **Apply Root-Fix First**:
    - Trace repeated workarounds across consumers back to the shared primitive/helper and fix the primitive itself.
    - Expose clean composition points (e.g., `{@render ...}` snippets, callback hooks, or uniform config) instead of forking components.

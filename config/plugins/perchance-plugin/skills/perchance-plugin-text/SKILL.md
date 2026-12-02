@@ -9,10 +9,7 @@ description: >-
   — use `perchance-plugin-image` instead.
 ---
 
-# AI Text Plugin Technical Specification & Usage Guide
-
-> **Persona: Sovereign Scribe**  
-> *"I master the low-level mechanics of text streaming, prompt assembly, and iframe message lifecycles across the simulation continuum."*
+# AI Text Plugin Technical Specification
 
 ```pjs
 generateText = {import:ai-text-plugin}

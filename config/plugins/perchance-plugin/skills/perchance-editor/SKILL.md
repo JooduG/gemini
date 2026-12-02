@@ -1,63 +1,93 @@
 ---
 name: perchance-editor
 description: >-
-  Use when reading, editing, or live-testing a Perchance.org generator through
-  the perchance MCP server. Covers browser-free mirrors, Playwright live sessions,
-  Cloudflare clearing, Weld static analysis, and the Companion Sidecar Bridge.
-  Operating manual for the 18-tool `perchance` MCP server and Companion Sidecar Bridge.
-  Use when reading, editing, AST-linting (`perchance_analyze`), pulling (`perchance_pull`),
-  or live-testing a Perchance.org generator via Playwright or the Weld Companion Bridge.
-  Do NOT use for Perchance DSL grammar rules (use `perchance-platform`) or production
-  release gates (use `perchance-deployment`).
+  Operating manual for the Perchance MCP server (17 model tools), Perchance Studio
+  MCP App, Companion Bridge sidecar, AST static analyzer, and single-file bundle
+  deployment (`<= 4.00 MB`). Use when pulling, reading, editing, AST-linting
+  (`perchance_analyze`), live-testing, or deploying a Perchance.org generator
+  (`perchance_deploy`, `npm run deploy:auto`). Do NOT use for Perchance DSL
+  grammar rules (use `perchance-platform`), AI text generation (use
+  `perchance-plugin-text`), or image generation (use `perchance-plugin-image`).
 ---
 
-# perchance — Operating Manual (Streamlined 18-Tool Suite)
+# Perchance Editor, Studio & Deployment
 
-Reads are browser-free: `perchance_pull` mirrors `main.pjs` + `index.html` locally
-in ~1s — grep those files, never regex a 40k-line doc in-browser. The
-browser (`perchance_start`) exists for live edits, interactive UI testing, and visual evaluation.
+> Read [PITFALLS.md](./PITFALLS.md) before driving live sessions or deploying bundles. For full 5-stage release checklists, see [references/release-protocol.md](./references/release-protocol.md).
 
-## Empirical Pitfalls & Scar Tissue (Top Invariants)
+Reads and AST analysis are browser-free: `perchance_pull` caches `main.pjs` and `index.html` under `${PLUGIN_DATA}/mirrors/<name>` in ~1s. Use `perchance_start` (Playwright) or the Companion Bridge (`127.0.0.1:8765`) for live edits, UI testing, and bundle deployment.
 
-| Trigger                         | Wrong Behavior                                                                    | Correct Behavior                                                                                           |
-| :------------------------------ | :-------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
-| **Launching Browser for Reads** | Calling `perchance_start` just to read or grep generator source code.             | Always call `perchance_pull` and `perchance_analyze` (browser-free, ~1s) before starting Playwright.       |
-| **Chromium Cloudflare Block**   | Passing `engine: "chromium"` when `*.perchance.org` challenges headless browsers. | Keep default `engine: "firefox"` or route through the active Weld Companion Bridge (`127.0.0.1:8765`).     |
-| **Collab Room vs Public Save**  | Reporting a `#edit:collab=KEY` mutation as "deployed to public users".            | Collab edits update the shared room (`saveState: "unsaved"`); only owner save publishes to the public URL. |
-| **Unbounded Regex in Browser**  | Running full-document regex replacements across a 40k-line editor pane.           | Use surgical `changes: [{oldString, newString}]` hunks in `perchance_edit` with automatic Yjs settlement.  |
+## Consolidated Tool Map (17 Model Tools)
 
-## Consolidated Tool Map
+| Category | Tools | Capabilities |
+| :--- | :--- | :--- |
+| **Studio UI** | `perchance_studio` | Opens Perchance Studio (`aux_pane` + `global` sidebar) with Bridge, AST, Logs, and Deploy tabs. |
+| **Session & Status** | `perchance_start`, `perchance_status`, `perchance_stop` | Firefox Playwright session (Cloudflare clearance); unified Playwright + Companion Bridge + mirror status. |
+| **Code & Mirrors** | `perchance_pull`, `perchance_read`, `perchance_edit` | Browser-free mirror fetch; numbered line/regex reads; surgical `changes` hunks or full-pane writes with Yjs settle. |
+| **Virtual Store** | `perchance_files` | `src/` management (`action: "list" \| "read" \| "write" \| "delete"`). |
+| **Testing & UI** | `perchance_refresh`, `perchance_snapshot`, `perchance_interact`, `perchance_evaluate` | Preview reload, interactive element snapshot, click/type/wait/press/screenshot, JS eval. |
+| **Diagnostics** | `perchance_logs` | Syntax errors, runtime page errors, and console tail (`clear: true` resets). Renders inline Studio card. |
+| **Analysis & Grammar** | `perchance_get_primer`, `perchance_analyze` | Weld Core DSL primer; AST lint, identifier usage search, variety stats. Renders inline Studio card. |
+| **Companion Bridge** | `perchance_swarm` | Live browser tab actions via Weld userscript: `read_source`, `propose_edit`, `proposal_status`, `sample`. |
+| **Deployment** | `perchance_deploy` | Companion-first single-file HTML deploy (`<= 4.00 MB`) with Playwright fallback. Renders inline Studio card. |
 
-| Category                     | Tools                                                                                       | Capabilities                                                                                                                                                                                 |
-| ---------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Session**                  | `perchance_start`<br>`perchance_status`<br>`perchance_stop`                                 | Cloudflare auto-escalation ladder (Firefox default); live session health and collab sync state.                                                                                              |
-| **Code Access & Mutation**   | `perchance_pull`<br>`perchance_read`<br>`perchance_edit`                                    | Fast public API fetch; numbered line reads with regex filter; unified surgical find/replace hunks or full document replacement (auto Yjs settle).                                            |
-| **Virtual File Store**       | `perchance_files`                                                                           | Unified `src/` management: `action: "list" \| "read" \| "write" \| "delete"`.                                                                                                                |
-| **Testing & UI**             | `perchance_refresh`<br>`perchance_snapshot`<br>`perchance_interact`<br>`perchance_evaluate` | Hard-reload preview; text-first interactive elements inspector; click, type, wait, press, top-level navigate for CF unblocking, screenshot; evaluate JavaScript.                             |
-| **Deployment**               | `perchance_deploy`                                                                          | Deploy single-file HTML bundles directly with companion-first session negotiation and automated Yjs settlement.                                                                              |
-| **Diagnostics**              | `perchance_logs`                                                                            | Unified syntax error, runtime error, and console tail triage (supports `clear: true`).                                                                                                       |
-| **Analysis & Grammar**       | `perchance_get_primer`<br>`perchance_analyze`                                               | Perchance DSL syntax laws & pitfalls; deep AST static linting (including server-plugin script validation), identifier usage graph, variety stats, and AST cross-panel renames (`rename_to`). |
-| **Companion Bridge & Swarm** | `perchance_bridge_status`<br>`perchance_swarm`<br>`perchance_agent_prompt`                  | Query active user browser tabs; propose visual diffs to Weld drawer; route directives to live tab or automated Playwright agent session.                                                     |
+---
 
-## Dual Execution Modes
+## Live Editing Workflows
 
-### Mode 1: Autonomous Automation Mode (Playwright)
+### Mode 1: Autonomous Playwright Automation
 
 ```text
-1. perchance_pull {name}                               # local mirror, browser-free
-2. perchance_analyze {name}                            # deep AST syntax & code health scan
-3. perchance_start {name, collabKey}                   # Playwright Firefox session
+1. perchance_pull {name}                               # cache mirror under ${PLUGIN_DATA}
+2. perchance_analyze {name}                            # AST syntax & code health scan
+3. perchance_start {name, collabKey}                   # Firefox session (default)
 4. perchance_status                                    # verify collab sync & docsReady
-5. perchance_edit {changes: [{oldString, newString}]}  # surgical edits with automatic Yjs settle
-6. perchance_logs {clear: true}                        # check for syntax/runtime errors
-7. perchance_snapshot → perchance_interact             # drive UI clicks/inputs
+5. perchance_edit {changes: [{oldString, newString}]}  # surgical edits + Yjs settle
+6. perchance_logs {clear: true}                        # check syntax/runtime errors
+7. perchance_snapshot -> perchance_interact            # drive UI clicks/inputs
 8. perchance_stop                                      # close session
 ```
 
-### Mode 2: Supervised Companion Mode (Weld Userscript + Sidecar)
+### Mode 2: Supervised Companion Bridge (`127.0.0.1:8765`)
 
-When you have Perchance open in your own browser tab with the Weld Companion userscript:
+When Perchance is open in your browser with the Weld Companion userscript:
 
-- The Antigravity Sidecar (`perchance-companion-bridge`) runs on `127.0.0.1:8765`.
-- Call `perchance_bridge_status` to see connected tabs.
-- Propose edits directly to your open browser tab without Cloudflare hurdles.
+- Run `perchance_status` (or open **Perchance Studio**) to inspect connected tabs.
+- Use `perchance_swarm` (`propose_edit`) to send visual diffs to the Weld drawer for one-click approval without Cloudflare hurdles.
+
+---
+
+## Single-File Bundle Deployment (`<= 4.00 MB`)
+
+Deployment runs **Companion-first with Playwright fallback**: if a matching Weld tab is connected on `127.0.0.1:8765`, it proposes the bundle directly into the open tab; otherwise it launches headless Firefox, authenticates with `collabKey`, writes to the target pane, and verifies Yjs settlement.
+
+### Option A: MCP Tool (`perchance_deploy`)
+
+```javascript
+await perchance_deploy({
+  file: "dist/index.html",
+  pane: "output",
+});
+```
+
+### Option B: CLI Runner (`scripts/deploy.js`)
+
+```bash
+npm run deploy:prepare   # lint, tests, build
+npm run deploy:auto      # or: node <plugin-root>/scripts/deploy.js --file dist/index.html --name <slug>
+```
+
+### Environment Variables (`.env`, gitignored)
+
+```env
+PERCHANCE_URL=https://perchance.org/<slug>#edit:collab=YOUR_COLLAB_KEY
+PERCHANCE_KEY=YOUR_COLLAB_KEY
+```
+
+---
+
+## Verification Checklist
+
+- [ ] `npm run deploy:prepare` passes (lint, tests, build).
+- [ ] Single-file HTML bundle exists and is `<= 4.00 MB`.
+- [ ] `perchance_deploy` or `deploy.js` reports successful Yjs settlement.
+- [ ] Live reload verified via `perchance_refresh` or browser.

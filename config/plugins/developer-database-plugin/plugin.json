@@ -1,15 +1,15 @@
 {
   "name": "developer-database-plugin",
-  "displayName": "Developer Database & Dual-Layer Memory",
-  "version": "2.0.0",
-  "description": "Dual-layer agent memory ecosystem uniting Pinecone living vector recall with Supabase relational cold storage for architectural specifications, codebase rules, and mission logs.",
+  "displayName": "Developer Database",
+  "version": "3.0.0",
+  "description": "Dual-layer developer database uniting a Pinecone vector knowledge base with Supabase relational cold storage and an interactive Database Explorer UI.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Antigravity Engineering"
   },
   "suggestedPrompts": [
-    "Search living vector memory for established Svelte 5 and architecture patterns",
-    "Check developer database index health and vector counts across namespaces",
-    "Ingest updated architectural specs into Pinecone living memory"
+    "Open Database Explorer to inspect Pinecone namespaces and recent archive logs",
+    "Search the vector knowledge base for established architecture rules and patterns",
+    "Ingest updated project specifications into the Pinecone vector index"
   ]
 }

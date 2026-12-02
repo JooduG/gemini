@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy } from "svelte";
+  import type { Attachment } from "svelte/attachments";
   import { usePortalRegistry } from "./portal-registry.svelte";
 
   interface Props {
@@ -9,22 +9,29 @@
 
   let { portalId, nodeId }: Props = $props();
   const registry = usePortalRegistry();
-  let targetContainer = $state<HTMLDivElement | null>(null);
 
-  $effect(() => {
-    const currentTarget = registry.getCurrentTarget(nodeId);
-    const element = registry.getNodeReference(nodeId);
+  function attachPortal(getIds: () => { portalId: string; nodeId: string }): Attachment<HTMLDivElement> {
+    return (targetContainer) => {
+      $effect(() => {
+        const { portalId: targetId, nodeId: currentNodeId } = getIds();
+        const currentTarget = registry.getCurrentTarget(currentNodeId);
+        const element = registry.getNodeReference(currentNodeId);
 
-    if (currentTarget === portalId && element && targetContainer) {
-      if (targetContainer.firstElementChild !== element) {
-        targetContainer.appendChild(element);
-      }
-    }
-  });
+        if (currentTarget === targetId && element && targetContainer.firstElementChild !== element) {
+          targetContainer.appendChild(element);
+        }
+      });
 
-  onDestroy(() => {
-    registry.reclaimToLimbo(nodeId, portalId);
-  });
+      return () => {
+        const { portalId: targetId, nodeId: currentNodeId } = getIds();
+        registry.reclaimToLimbo(currentNodeId, targetId);
+      };
+    };
+  }
 </script>
 
-<div class="portal-slot-wrapper contents" bind:this={targetContainer} data-portal-id={portalId}></div>
+<div
+  class="portal-slot-wrapper contents"
+  data-portal-id={portalId}
+  {@attach attachPortal(() => ({ portalId, nodeId }))}
+></div>

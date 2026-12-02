@@ -9,7 +9,7 @@
 ### `[PF-001]` Frontmatter Workflow Leakage (Occurrences: 3)
 
 - **Trigger**: Authoring frontmatter `description` for a multi-step skill or procedural runbook.
-- **Wrong Behavior (Root Cause)**: Narrating ordered execution steps inside the YAML `description` (e.g. *"First inspect files, run the lint script, update config, then verify tests"*). The model reads the Level 1 system prompt, executes the shallow summary directly, and skips reading `SKILL.md` or its `references/` leaves off disk entirely.
+- **Wrong Behavior (Root Cause)**: Narrating ordered execution steps inside the YAML `description` (e.g. _"First inspect files, run the lint script, update config, then verify tests"_). The model reads the Level 1 system prompt, executes the shallow summary directly, and skips reading `SKILL.md` or its `references/` leaves off disk entirely.
 - **Correct Behavior (Prevention Rule)**: Restrict frontmatter `description` strictly to **what** the skill covers and **when** it should trigger using the **Trigger Triad** (capability statement + `"Use when..."` lexical bait & import paths + `"Do NOT use for..."` negative boundaries). Keep execution steps exclusively inside the Markdown body.
 
 ---
@@ -24,7 +24,7 @@
 
 ### `[PF-003]` Broad Domain Grab & Catch-All Over-Triggering (Occurrences: 3 (Enforced by audit-customizations.js))
 
-- **Trigger**: Authoring descriptions with broad, generic verbs (e.g. *"Use when writing code, reviewing style, or creating files in JavaScript"*).
+- **Trigger**: Authoring descriptions with broad, generic verbs (e.g. _"Use when writing code, reviewing style, or creating files in JavaScript"_).
 - **Wrong Behavior (Root Cause)**: The skill matches 100% of user sessions, burning thousands of tokens on irrelevant procedural directives, polluting conversation context, and applying incorrect domain constraints.
 - **Correct Behavior (Prevention Rule)**: Constrain the capability statement with domain-specific terms, append concrete `"Use when..."` imperatives, and declare explicit `"Do NOT use for..."` negative boundaries pointing to competing sibling skills.
 
@@ -114,3 +114,26 @@
   2. Define `--callout-color: R, G, B;` triplets on `.callout[data-callout="..."]` to tint Material Icon glyphs, title text, and card borders simultaneously.
   3. Use `margin: X auto Y` on all child elements when parent uses breakout widths.
 
+---
+
+### `[PF-014]` MCP Server v2 `_meta` Key & Stdio Test Envelope Mismatch (Occurrences: 1)
+
+- **Trigger**: Registering MCP App tools/resources with `@modelcontextprotocol/server` v2.x or writing stdio smoke tests against `serveStdio(..., { legacy: "reject" })`.
+- **Wrong Behavior (Root Cause)**: Passing `meta` instead of `_meta` silently drops UI resource bindings (`resourceUri`, `entrypoints`, `visibility`), and sending legacy `initialize` without the `2026-07-28` `_meta` envelope fails with `-32022` / `-32601`.
+- **Correct Behavior (Prevention Rule)**: Pass `_meta` (leading underscore) to `registerTool` / `registerResource`, and in v2 stdio smoke tests include `_meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} }` with `server/discover`.
+
+---
+
+### `[PF-015]` `dotenv` v17+ Stdout Banner Breaks MCP Stdio Framing (Occurrences: 1)
+
+- **Trigger**: Calling `dotenv.config(...)` inside a Node MCP stdio server using `dotenv` `>= 17`.
+- **Wrong Behavior (Root Cause)**: `dotenv` v17 writes a status banner (`injected env ...`) to `stdout` by default, corrupting JSON-RPC lines and causing `JSON.parse` failures in clients and stdio tests.
+- **Correct Behavior (Prevention Rule)**: Always pass `{ quiet: true }` to `dotenv.config({ path, quiet: true })` in MCP stdio servers.
+
+---
+
+### `[PF-016]` `run_workflow` Read-Only Plugin Agents & `type_name="self"` Plan-Mode Trap (Occurrences: 1)
+
+- **Trigger**: Using `run_workflow` `agent(..., type_name="<plugin-agent>")` for file-writing fan-outs, or falling back to `type_name="self"` during plan-execute sessions.
+- **Wrong Behavior (Root Cause)**: Plugin custom agents run read-only in Antigravity, while `type_name="self"` inherits the parent's plan-execute prompt and may exit without calling `finish`.
+- **Correct Behavior (Prevention Rule)**: Keep plugin agents read-only, have them return `{files: [{path, content}]}` via `finish`, and let the Python workflow validate target paths and write files to disk directly.
