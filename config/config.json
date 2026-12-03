@@ -45,6 +45,7 @@
       }
     },
     "notion": {
+      "enabled": true,
       "installProvenance": {
         "installedAt": "2026-12-02T05:48:58.059553200Z"
       },
@@ -58,6 +59,7 @@
       "enabled": true
     },
     "vercel-plugin": {
+      "enabled": false,
       "installProvenance": {
         "installedAt": "2026-12-02T16:43:34.589951500Z"
       },
@@ -337,7 +339,7 @@
     },
     "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
     "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M527",
-    "orchestratorModel": "MODEL_PLACEHOLDER_M534",
+    "orchestratorModel": "MODEL_PLACEHOLDER_M533",
     "permissionGrantsV2Migrated": true,
     "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
     "remoteControlHostname": "becka-super-rocket",
