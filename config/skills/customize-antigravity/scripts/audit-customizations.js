@@ -317,14 +317,15 @@ function auditSkill(skillDir, scope, findings, stats, inventory, isReadOnly = fa
   }
 
   const keys = Object.keys(frontmatter);
-  const extraKeys = keys.filter(k => k !== 'name' && k !== 'description');
+  const allowedSkillKeys = new Set(['name', 'description', 'disable-model-invocation']);
+  const extraKeys = keys.filter(k => !allowedSkillKeys.has(k));
   if (!isReadOnly && extraKeys.length > 0) {
     findings.push({
       id: `frontmatter-extra-keys-${skillName}`,
       severity: 'P1',
       category: 'skills',
       path: skillFile,
-      message: `[PF-008] Non-standard frontmatter fields detected: [${extraKeys.join(', ')}]. Antigravity strictly validates 2 fields: 'name' and 'description'.`
+      message: `[PF-008] Non-standard frontmatter fields detected: [${extraKeys.join(', ')}]. Expected 'name', 'description', and optional 'disable-model-invocation'.`
     });
   }
 

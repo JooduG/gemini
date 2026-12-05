@@ -96,8 +96,7 @@ When authoring a new skill from scratch, follow this standardized blueprint:
 ````markdown
 ---
 name: <skill-name>
-description: >-
-  <Third-person capability statement>. Use when <developer intents, commands, or codebase imports `import-path`>. Do NOT use for <adjacent domain> — use <sibling-skill> instead.
+description: <Third-person capability statement>. Use when <developer intents, commands, or codebase imports `import-path`>. Do NOT use for <adjacent domain> — use <sibling-skill> instead.
 ---
 
 # <Skill Title>
@@ -266,8 +265,8 @@ When extending agent capabilities or searching for existing solutions, follow th
    - Apply quality gates: prefer packages with $\ge 1\text{K}$ installs and reputable maintainers (`vercel-labs`, `anthropics`, `microsoft`).
 4. **The Antigravity Sanitization Pass**:
    - Third-party skills from Claude Code or open registries often violate Antigravity engine invariants. Upon importing any external skill:
-     - Enforce **Strict 2-Field Frontmatter** (`name`, `description`): strip `license:`, `disable-model-invocation:`, or `author:` (`[PF-008]`).
-     - Reformat `description` to the **Trigger Triad** using block scalar syntax `>-` (`[PF-001]`, `[PF-002]`, `[PF-003]`).
+     - Enforce **Standard Frontmatter** (`name`, `description`, optional `disable-model-invocation:`): strip `license:`, `author:`, etc. (`[PF-008]`).
+     - Reformat `description` to a single-line **Trigger Triad** without `>-` or manual linebreaks (wrap in `"` if it contains a colon followed by a space) (`[PF-001]`, `[PF-002]`, `[PF-003]`).
      - Strip UTF-8 BOM if saved on Windows (`[PF-006]`).
      - Enforce **One-Hop Reference Boundary** (`[PF-004]`).
      - Scaffold a co-located `PITFALLS.md` with line-1 reference (`[PF-005]`).

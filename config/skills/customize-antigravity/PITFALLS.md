@@ -18,7 +18,7 @@
 
 - **Trigger**: Writing natural language descriptions containing unquoted colons (e.g., `description: Plans migrations: table changes, index additions`).
 - **Wrong Behavior (Root Cause)**: YAML parsers interpret an unquoted colon followed by a space as a mapping key delimiter, breaking frontmatter parsing and causing agent runtimes to drop the skill or load empty metadata.
-- **Correct Behavior (Prevention Rule)**: Use YAML block scalar syntax (`>-`) for multi-line strings, or wrap single-line descriptions containing colons in double quotes (`"`).
+- **Correct Behavior (Prevention Rule)**: Keep `description` on a single line (never use `>-` block scalars or manual linebreaks) and wrap it in double quotes (`"`) when it contains a colon followed by a space.
 
 ---
 
@@ -64,9 +64,9 @@
 
 ### `[PF-008]` Non-Standard Frontmatter Property Suppression (Occurrences: 3 (Enforced by audit-customizations.js))
 
-- **Trigger**: Adding custom or third-party frontmatter fields to `SKILL.md` or `agents/*.md` (e.g. `disable-model-invocation: true`, `license: Apache-2.0`, `user-facing: true`).
+- **Trigger**: Adding custom or third-party frontmatter fields to `SKILL.md` or `agents/*.md` (e.g. `license: Apache-2.0`, `user-facing: true`).
 - **Wrong Behavior (Root Cause)**: Antigravity validates frontmatter against its internal schema. Unrecognized fields trigger compliance findings or risk parser rejection/suppression.
-- **Correct Behavior (Prevention Rule)**: Restrict `SKILL.md` and `agents/*.md` frontmatter strictly to `name` and `description`.
+- **Correct Behavior (Prevention Rule)**: Restrict `SKILL.md` frontmatter to `name`, `description`, and optional `disable-model-invocation`.
 
 ---
 

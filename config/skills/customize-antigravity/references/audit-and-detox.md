@@ -23,11 +23,11 @@ The **Customization Detox Protocol** evaluates the Antigravity setup across all 
 
 | Layer | Targets | Audit Checks | Remediation Actions |
 | :--- | :--- | :--- | :--- |
-| **Layer 1: Rules** | `~/.gemini/GEMINI.md`, `<workspace>/GEMINI.md`, `plugins/*/rules/AGENTS.md` | • File size under `24,000` bytes (prevents silent truncation)<br>• Global vs. workspace boundary separation<br>• Broken relative markdown links<br>• Stray rule files (`[PF-005]`, `[PF-007]`) | `edit_file` (deduplicate / clarify), `archive_rule` |
-| **Layer 2: Skills** | `~/.gemini/config/skills/*/SKILL.md`, `.agents/skills/*/SKILL.md` | • Strict 2-field frontmatter check (`[PF-008]`)<br>• Trigger Triad presence (`[PF-001]`, `[PF-003]`)<br>• Co-located `PITFALLS.md` existence & top-section link<br>• One-hop reference depth (`[PF-004]`)<br>• UTF-8 BOM bytes (`[PF-006]`) | `edit_file` (format triad), archive to `~/.gemini/archive/YYYY-MM/`, `scaffold_pitfalls` |
-| **Layer 3: Plugins & MCPs** | `lsrpc GetAllPlugins`, `mcp_config.json`, `list_plugin_accounts` | • Disconnected auth accounts<br>• Duplicate MCP servers or services<br>• Legacy SSE endpoints needing `mcp-remote`<br>• Missing `variables` declarations for `${X}`<br>• Non-standard `mcp_config.json` / `plugin.json` keys | `reconnect_account`, archive plugin, `edit_mcp_config` |
-| **Layer 4: Hooks & Sidecars** | `hooks.json`, `sidecars/*/sidecar.json` | • Non-existent script paths or missing executables<br>• Missing timeouts in hook commands<br>• Stale or disabled scheduled sidecars | `edit_file`, archive sidecar |
-| **Layer 5: Epistemic Graduation** | `PITFALLS.md`, `MISTAKES.md` | • Scan entries with `Occurrences >= 4`<br>• Verify graduation into CI tests or constitutional rules | `graduate_to_ci`, `graduate_to_gemini` |
+| **Layer 1: Rules** | `~/.gemini/GEMINI.md`, `<workspace>/GEMINI.md`, `plugins/*/rules/AGENTS.md` | File size under `24,000` bytes (prevents silent truncation); Global vs. workspace boundary separation; Broken relative markdown links; Stray rule files (`[PF-005]`, `[PF-007]`) | `edit_file` (deduplicate / clarify), `archive_rule` |
+| **Layer 2: Skills** | `~/.gemini/config/skills/*/SKILL.md`, `.agents/skills/*/SKILL.md` | Frontmatter schema check (`name`, `description`, optional `disable-model-invocation`) (`[PF-008]`); Trigger Triad presence (`[PF-001]`, `[PF-003]`); Co-located `PITFALLS.md` existence & top-section link; One-hop reference depth (`[PF-004]`); UTF-8 BOM bytes (`[PF-006]`) | `edit_file` (format triad), archive to `~/.gemini/archive/YYYY-MM/`, `scaffold_pitfalls` |
+| **Layer 3: Plugins & MCPs** | `lsrpc GetAllPlugins`, `mcp_config.json`, `list_plugin_accounts` | Disconnected auth accounts; Duplicate MCP servers or services; Legacy SSE endpoints needing `mcp-remote`; Missing `variables` declarations for `${X}`; Non-standard `mcp_config.json` / `plugin.json` keys | `reconnect_account`, archive plugin, `edit_mcp_config` |
+| **Layer 4: Hooks & Sidecars** | `hooks.json`, `sidecars/*/sidecar.json` | Non-existent script paths or missing executables; Missing timeouts in hook commands; Stale or disabled scheduled sidecars | `edit_file`, archive sidecar |
+| **Layer 5: Epistemic Graduation** | `PITFALLS.md`, `MISTAKES.md` | Scan entries with `Occurrences >= 4`; Verify graduation into CI tests or constitutional rules | `graduate_to_ci`, `graduate_to_gemini` |
 
 ---
 

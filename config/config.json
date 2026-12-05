@@ -387,7 +387,9 @@
         "write_file(C:/Users/johng/.gemini/config/skills/svelte/SKILL.md)",
         "write_file(C:/Users/johng/.gemini/config/skills/tailwind/references/details.md)",
         "write_file(C:/Users/johng/.gemini/config/skills/tailwind/SKILL.md)",
-        "write_file(C:/Users/johng/.gemini/config/skills/stitch/SKILL.md)"
+        "write_file(C:/Users/johng/.gemini/config/skills/stitch/SKILL.md)",
+        "write_file(C:/Users/johng/.gemini/config/skills/customize-antigravity/scripts/audit-customizations.js)",
+        "write_file(C:/Users/johng/.gemini/config/skills/customize-antigravity/references/skills.md)"
       ],
       "deny": [
         "write_file(C:\\Users\\johng\\source\\repos\\RPGlitch\\src\\media\\design.css)"
