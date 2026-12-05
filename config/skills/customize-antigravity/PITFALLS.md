@@ -46,11 +46,11 @@
 
 ---
 
-### `[PF-006]` Windows UTF-8 BOM Crash in Go Parser (Occurrences: 3 (Enforced by audit-customizations.js))
+### `[PF-006]` Windows UTF-8 BOM Crash in Go Parser (Occurrences: 4 (Enforced by audit-customizations.js))
 
 - **Trigger**: Generating or editing `plugin.json`, `SKILL.md`, or `agents/*.md` on Windows using PowerShell `Set-Content`, `Out-File`, or standard redirection (`>`).
 - **Wrong Behavior (Root Cause)**: Windows PowerShell prepends a UTF-8 Byte Order Mark (`0xEF, 0xBB, 0xBF`) or writes UTF-16LE. Antigravity's Go language server fails to parse the JSON or YAML frontmatter, silently dropping the plugin, skill, or agent from discovery without an explicit compiler error.
-- **Correct Behavior (Prevention Rule)**: Always write files as clean UTF-8 without BOM using `write_file`/`edit_file`, Node `fs.writeFileSync(..., 'utf8')`, Python `open(path, 'w', encoding='utf-8')`, or explicit .NET `New-Object System.Text.UTF8Encoding $false`.
+- **Correct Behavior (Prevention Rule)**: Always write files as clean UTF-8 without BOM using `write_file`/`edit_file`, Node `fs.writeFileSync(..., 'utf8')`, Python `open(path, 'w', encoding='utf-8')`, or explicit .NET `New-Object System.Text.UTF8Encoding $false`. In Node `hooks.json` scripts on Windows, always strip leading UTF-8 BOMs from stdin (`fs.readFileSync(0, "utf8").replace(/^\uFEFF/, "")`) and pass `-Depth 5` to PowerShell `ConvertTo-Json` when piping test payloads.
 
 ---
 
@@ -116,11 +116,11 @@
 
 ---
 
-### `[PF-014]` MCP Server v2 `_meta` Key & Stdio Test Envelope Mismatch (Occurrences: 1)
+### `[PF-014]` MCP Server v2 `_meta` Key & Stdio Test Envelope Mismatch (Occurrences: 2)
 
 - **Trigger**: Registering MCP App tools/resources with `@modelcontextprotocol/server` v2.x or writing stdio smoke tests against `serveStdio(..., { legacy: "reject" })`.
 - **Wrong Behavior (Root Cause)**: Passing `meta` instead of `_meta` silently drops UI resource bindings (`resourceUri`, `entrypoints`, `visibility`), and sending legacy `initialize` without the `2026-07-28` `_meta` envelope fails with `-32022` / `-32601`.
-- **Correct Behavior (Prevention Rule)**: Pass `_meta` (leading underscore) to `registerTool` / `registerResource`, and in v2 stdio smoke tests include `_meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} }` with `server/discover`.
+- **Correct Behavior (Prevention Rule)**: Pass `_meta` (leading underscore) to `registerTool` / `registerResource`, and in v2 stdio smoke tests include `_meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} }` with `server/discover`. Always pass a factory function to `serveStdio(() => createServer(), { legacy: "reject" })` (passing a bare `McpServer` instance returns `-32603`), and call `tools/list` after `server/discover` in v2 stdio smoke tests.
 
 ---
 

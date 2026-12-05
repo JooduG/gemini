@@ -30,14 +30,15 @@ Extends Antigravity's built-in customization platform (`agy-customizations`, `pl
 
 ## 3. Custom Authoring & Governance Reference Map (1-Hop)
 
-- **Skill Authoring, 4-Branch Extraction & Deletion Test**: See [references/skills.md](./references/skills.md).
+- **Skill Authoring, 5-Branch Extraction, Freedom Tiers & Blueprint**: See [references/skills.md](./references/skills.md).
+- **Offline Evals, Trigger Optimization & Script Security**: See [references/evals-and-security.md](./references/evals-and-security.md).
 - **Three-Tier Epistemic Promotion & CI Graduation (`PITFALLS.md` -> CI at 4–5 occ.)**: See [references/epistemic-management.md](./references/epistemic-management.md).
 - **Two-Tier Meta-Skill Router & Compaction Reorientation**: See [references/router-architecture.md](./references/router-architecture.md).
 - **5-Layer Detox & `~/.gemini/archive/` Playbook**: See [references/audit-and-detox.md](./references/audit-and-detox.md).
 - **File Architecture & Keep-a-Changelog Templates**: See [references/file-architecture.md](./references/file-architecture.md).
 - **Deterministic 5-Tier Scanner**: Run `node ~/.gemini/config/skills/customize-antigravity/scripts/audit-customizations.js --workspace "<repo>" --summary --format json` (see [scripts/audit-customizations.js](./scripts/audit-customizations.js)).
 
-## 4. The 4-Branch Skill Authoring & Extraction Router
+## 4. The 5-Branch Skill Authoring & Extraction Router
 
 Never author procedural skills from ungrounded memory (`[PF-009]`):
 
@@ -45,6 +46,7 @@ Never author procedural skills from ungrounded memory (`[PF-009]`):
 2. **Branch B (Example-Driven Reverse-Engineering)**: Quantify `seen: N of M` patterns across best/worst examples, hold back `1–2` blind holdouts, and emit `scripts/validate.js` when `>= 3` rules are deterministic.
 3. **Branch C (Idea-First `/grill-me`)**: Ground in workspace files first, ask one targeted question at a time with a recommended default, and confirm `GOAL / INPUT / PROCESS / OUTPUT / EDGE CASES`.
 4. **Branch D (Deletion-Test Pruning & Clean-Room Eval)**: Strip every paragraph the base model already knows from pre-training, then test against a clean-context `research` subagent.
+5. **Branch E (Source-to-Skill Distillation)**: Compress large books/specs/RFCs into a `<200`-line router + domain-segmented `references/` + `assets/` + deterministic `scripts/`, disclosing epistemic provenance and verifying numeric rules before publication.
 
 ## 5. Three-Tier Skill Discovery Gate
 

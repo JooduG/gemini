@@ -344,6 +344,16 @@ function auditSkill(skillDir, scope, findings, stats, inventory, isReadOnly = fa
   const totalSkillTokens = estimateTokens(content);
   const lines = content.split('\n').length;
 
+  if (!isReadOnly && lines > 200) {
+    findings.push({
+      id: `skill-length-${skillName}`,
+      severity: 'P2',
+      category: 'skills',
+      path: skillFile,
+      message: `SKILL.md is ${lines} lines (recommended <= 200 lines; move situational tables to references/).`
+    });
+  }
+
   stats.totalDescriptionTokens += descriptionTokens;
   stats.totalSkillBodyTokens += bodyTokens;
 
@@ -398,8 +408,8 @@ function auditSkill(skillDir, scope, findings, stats, inventory, isReadOnly = fa
 
   collectMarkdownLinkIssues(skillDir, skillFile, body, 'skills', skillName, findings, !isReadOnly);
 
-  // Inventory references, docs, resources, examples, and scripts
-  const refSubdirs = ['references', 'docs', 'resources', 'examples'];
+  // Inventory references, docs, resources, examples, assets, and scripts
+  const refSubdirs = ['references', 'docs', 'resources', 'examples', 'assets'];
   const references = [];
   for (const sub of refSubdirs) {
     const subPath = path.join(skillDir, sub);
@@ -413,6 +423,72 @@ function auditSkill(skillDir, scope, findings, stats, inventory, isReadOnly = fa
         bytes: Buffer.byteLength(text, 'utf8'),
         tokensEst
       });
+    }
+  }
+
+  // Optional offline evals/ schema validation (never counted in runtime tokens)
+  const evalsDir = path.join(skillDir, 'evals');
+  if (!isReadOnly && fs.existsSync(evalsDir)) {
+    const evalsJsonPath = path.join(evalsDir, 'evals.json');
+    if (fs.existsSync(evalsJsonPath)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(evalsJsonPath, 'utf8').replace(/^\uFEFF/, ''));
+        if (!Array.isArray(parsed.evals)) {
+          findings.push({
+            id: `evals-schema-${skillName}`,
+            severity: 'P1',
+            category: 'skills',
+            path: evalsJsonPath,
+            message: `evals/evals.json must contain an 'evals' array.`
+          });
+        }
+      } catch (err) {
+        findings.push({
+          id: `evals-schema-${skillName}`,
+          severity: 'P1',
+          category: 'skills',
+          path: evalsJsonPath,
+          message: `Invalid JSON in evals/evals.json: ${err.message}`
+        });
+      }
+    }
+
+    const triggerEvalsPath = path.join(evalsDir, 'trigger-evals.json');
+    if (fs.existsSync(triggerEvalsPath)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(triggerEvalsPath, 'utf8').replace(/^\uFEFF/, ''));
+        const queries = parsed.queries;
+        const hasPos = Array.isArray(queries) && queries.some(q => q.should_trigger === true);
+        const hasNeg = Array.isArray(queries) && queries.some(q => q.should_trigger === false);
+        if (!Array.isArray(queries) || !hasPos || !hasNeg) {
+          findings.push({
+            id: `trigger-evals-schema-${skillName}`,
+            severity: 'P1',
+            category: 'skills',
+            path: triggerEvalsPath,
+            message: `evals/trigger-evals.json must contain a 'queries' array with both positive (should_trigger: true) and negative (should_trigger: false) cases.`
+          });
+        } else {
+          const hasSplits = queries.some(q => q.split === 'train') && queries.some(q => q.split === 'validation');
+          if (!hasSplits) {
+            findings.push({
+              id: `trigger-evals-split-${skillName}`,
+              severity: 'P2',
+              category: 'skills',
+              path: triggerEvalsPath,
+              message: `evals/trigger-evals.json is missing stratified 'train' / 'validation' split tags.`
+            });
+          }
+        }
+      } catch (err) {
+        findings.push({
+          id: `trigger-evals-schema-${skillName}`,
+          severity: 'P1',
+          category: 'skills',
+          path: triggerEvalsPath,
+          message: `Invalid JSON in evals/trigger-evals.json: ${err.message}`
+        });
+      }
     }
   }
 
