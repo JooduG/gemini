@@ -1,6 +1,6 @@
 ---
 name: customize-antigravity
-description: Authoring, epistemic governance, and 5-tier auditing for Antigravity custom skills, PITFALLS.md ledgers, rules, and plugins. Use when creating or refactoring skills, maintaining Tier 2 PITFALLS.md scar tissue, running audit-customizations.js, or enforcing frontmatter schemas and Trigger Triads. Do NOT use for platform discovery basics (use built-in agy-customizations), plugin lifecycle management (use built-in plugin), scheduled tasks (use automation), or ad-hoc coding tasks.
+description: Dual-layer L3 developer database guide for Pinecone vector recall, Supabase relational cold storage, and the Database Explorer UI. Use when an L1 cache miss requires recalling historical architectural rationales or cross-project patterns (search_archive, search), archiving milestone logs (archive), ingesting stable cross-project docs (ingest, status, prune), tuning multilingual-e5-large or bge-reranker-v2-m3 queries, or designing Supabase PostgREST/RLS policies. Do NOT use for pre-flight checks when active domain skills or bounded local code reads already answer the task, or for local IndexedDB/Dexie persistence.
 ---
 
 # Customize Antigravity (Governance & Authoring)
@@ -29,8 +29,6 @@ Extends Antigravity's built-in customization platform (`agy-customizations`, `pl
 - **Skill Authoring, 5-Branch Extraction, Freedom Tiers & Blueprint**: See [references/skills.md](./references/skills.md).
 - **Offline Evals, Trigger Optimization & Script Security**: See [references/evals-and-security.md](./references/evals-and-security.md).
 - **Three-Tier Epistemic Promotion & CI Graduation (`PITFALLS.md` -> CI at 4–5 occ.)**: See [references/epistemic-management.md](./references/epistemic-management.md).
-- **Two-Tier Meta-Skill Router & Compaction Reorientation**: See [references/router-architecture.md](./references/router-architecture.md).
-- **5-Layer Detox & `~/.gemini/archive/` Playbook**: See [references/audit-and-detox.md](./references/audit-and-detox.md).
 - **File Architecture & Keep-a-Changelog Templates**: See [references/file-architecture.md](./references/file-architecture.md).
 - **Deterministic 5-Tier Scanner**: Run `node ~/.gemini/config/skills/customize-antigravity/scripts/audit-customizations.js --workspace "<repo>" --summary --format json` (see [scripts/audit-customizations.js](./scripts/audit-customizations.js)).
 

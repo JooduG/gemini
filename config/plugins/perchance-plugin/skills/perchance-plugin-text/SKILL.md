@@ -1,12 +1,6 @@
 ---
 name: perchance-plugin-text
-description: >-
-  Authoritative technical specification for the Perchance AI Text Generation Plugin
-  (`{import:ai-text-plugin}`). Use when implementing, debugging, or asking about
-  `root.generateText()`, text streaming (`onChunk`, `outputTo`), `stopSequences`,
-  `startWith` anchoring, prefix caching, token budgeting, iframe postMessage
-  lifecycles, or vision attachments. Do NOT use for image diffusion (`text-to-image-plugin`)
-  — use `perchance-plugin-image` instead.
+description: Authoritative technical specification for the Perchance AI Text Generation Plugin (`{import:ai-text-plugin}`). Use when implementing, debugging, or asking about `root.generateText()`, text streaming (`onChunk`, `outputTo`), `stopSequences`, `startWith` anchoring, prefix caching, token budgeting, iframe postMessage lifecycles, or vision attachments. Do NOT use for image diffusion (`text-to-image-plugin`) - use `perchance-plugin-image` instead.
 ---
 
 # AI Text Plugin Technical Specification
