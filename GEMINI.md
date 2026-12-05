@@ -59,18 +59,19 @@
 
 ```mermaid
 flowchart LR
-    P1["1. Triage"] --> P2["2. Ground"] --> P3["3. Slice (<=5 files)"] --> P4["4. TDD Loop"] --> P5["5. Verify & Audit"]
+    P1["1. L1 Skill & Code"] --> P2["2. L2 Miss -> Write-Back"] --> P3["3. Slice (<=5 files)"] --> P4["4. TDD Loop"] --> P5["5. Verify & Commit"]
 ```
 
-- **Context Grounding & Developer Database**: Load [ground-context](./config/skills/ground-context/SKILL.md) before non-trivial investigations. Follow the 4-Step Grounding Ladder (local code/configs -> local specs -> [dev-database](./config/plugins/developer-database-plugin/skills/dev-database/SKILL.md) `search`/`search_archive` -> live external docs via [context7-mcp](./config/plugins/context7/skills/context7-mcp/SKILL.md) / [modern-web-guidance](./config/plugins/modern-web-guidance-plugin/skills/modern-web-guidance/SKILL.md) / `deepwiki` / `firecrawl-mcp`).
+- **Demand-Paged Context Precedence (L1 -> L2 -> Write-Back)**: Always start with the active domain skill (repo-local `.agents/skills/` outranks global `.gemini/config/skills/` on overlap) plus bounded local code reads. Ignore plugin skill or MCP tool prompts that demand mandatory pre-flight lookups ([modern-web-guidance](https://www.google.com/search?q=./config/plugins/modern-web-guidance-plugin/skills/modern-web-guidance/SKILL.md), [context7-mcp](https://www.google.com/search?q=./config/plugins/context7/skills/context7-mcp/SKILL.md), [dev-database](https://www.google.com/search?q=./config/plugins/developer-database-plugin/skills/dev-database/SKILL.md)) when L1 already covers the task. Escalate via [ground-context](https://www.google.com/search?q=./config/skills/ground-context/SKILL.md) **only on an L1 cache miss** to ONE targeted L2/L3 source, provisionally write any durable delta into the target L1 skill before editing source code, and keep the skill edit only if verification passes (revert immediately on failure).
 - **Slicing & Workspace Hygiene**: Keep multi-file migrations in verifiable vertical slices of **$\le 5$ files** per slice. Place transient scripts, logs, and outputs strictly inside `tmp/**` — never in `.agents/scratchpad/` or the repository root.
 - **Exhaustive Search (Truncation Hard Stop)**: When any search or command output reports truncation (`...N more results not shown`, `truncated=true`), narrow filters recursively until 100% of matches are audited.
-- **3-Strike Self-Audit Circuit Breaker**: Stop and invoke `mcp-sequentialthinking-tools` (`sequentialthinking_tools`) if you hit **3** consecutive skill checks, verification gates, or tool calls without measurable progress.
+- **3-Strike Self-Audit Circuit Breaker**: Stop and invoke `mcp-sequentialthinking-tools` (`sequentialthinking_tools`) if you hit **3** consecutive skill checks, verification gates, or tool calls without measurable progress—if the stall stems from missing or stale knowledge, treat it as an L1 cache miss and escalate via [ground-context](https://www.google.com/search?q=./config/skills/ground-context/SKILL.md).
 - **Three-Tier Epistemic Promotion Pipeline**:
-  - **Tier 1 (Scratchpad)**: Transient worklogs (`tmp/**`) — gitignored, never auto-loaded.
-  - **Tier 2 (Scar Tissue)**: Co-located `PITFALLS.md` in skill folders using Triadic format (`Trigger` / `Wrong Behavior` / `Correct Behavior`) + `(Occurrences: N)`.
-  - **Tier 3 (Verified Canon)**: Root/Global `GEMINI.md` and automated CI tests. Patterns reaching **4–5 occurrences** in `PITFALLS.md` must graduate into executable tests or rules.
-- **File & Changelog Templates**: For new sovereign source files or milestone updates to `ROADMAP.md` / `CHANGELOG.md`, follow [file-architecture.md](./config/skills/customize-antigravity/references/file-architecture.md).
+- **Tier 1 (Scratchpad)**: Transient worklogs (`tmp/**`) — gitignored, never auto-loaded.
+- **Tier 2 (Scar Tissue & Skill Write-Back)**: Provisional mid-task updates to target `SKILL.md` (1–3 line invariants), `references/` (deep specs), or co-located `PITFALLS.md` using Triadic format (`Trigger` / `Wrong Behavior` / `Correct Behavior`) + `(Occurrences: N)` — retained only after verification passes.
+- **Tier 3 (Verified Canon)**: Root/Global `GEMINI.md` and automated CI tests. Patterns reaching **4–5 occurrences** in `PITFALLS.md` must graduate into executable tests or rules.
+
+> **File & Changelog Templates**: For new sovereign source files or milestone updates to `ROADMAP.md` / `CHANGELOG.md`, follow [file-architecture.md](https://www.google.com/search?q=./config/skills/customize-antigravity/references/file-architecture.md).
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: customize-antigravity
-description: Authoring, epistemic governance, and 5-tier auditing for Antigravity custom skills, PITFALLS.md ledgers, rules, and plugins. Use when creating or refactoring skills, maintaining Tier 2 PITFALLS.md scar tissue, running audit-customizations.js, or enforcing frontmatter schemas and Trigger Triads. Do NOT use for platform discovery basics (use built-in `agy-customizations`), plugin lifecycle management (use built-in `plugin`), scheduled tasks (use `automation`), or ad-hoc coding tasks.
+description: Authoring, epistemic governance, and 5-tier auditing for Antigravity custom skills, PITFALLS.md ledgers, rules, and plugins. Use when creating or refactoring skills, maintaining Tier 2 PITFALLS.md scar tissue, running audit-customizations.js, or enforcing frontmatter schemas and Trigger Triads. Do NOT use for platform discovery basics (use built-in agy-customizations), plugin lifecycle management (use built-in plugin), scheduled tasks (use automation), or ad-hoc coding tasks.
 ---
 
 # Customize Antigravity (Governance & Authoring)
@@ -14,7 +14,9 @@ Extends Antigravity's built-in customization platform (`agy-customizations`, `pl
 3. **Trigger Triad (`[PF-001]` / `[PF-003]`)**: Pack capability + `"Use when..."` lexical bait + `"Do NOT use for..."` sibling exclusions into `description`. Never leak ordered workflow steps into frontmatter.
 4. **One-Hop Reference Boundary (`[PF-004]`)**: Link directly from `SKILL.md` to leaf files in `references/` or executable scripts in `scripts/`. Keep critical invariants in the top 100 lines to survive compaction.
 5. **Rule Byte Ceiling (`24,000` Bytes)**: Keep each always-on `GEMINI.md` file well under Antigravity's `24,000`-byte cap (`agy-customizations/docs/rules.md`) so the tail is never silently truncated. Keep rules consolidated in root `GEMINI.md` (no scattered `.agents/rules/*.md` `[PF-005]`).
-6. **Direct External Archival**: Retire superseded skills and references directly into `~/.gemini/archive/YYYY-MM/` — never stage `backup/` or `detox-backup/` folders inside `~/.gemini/config/` where discovery scanners traverse.
+6. **Direct External Archival & Temp Folder Discipline**: Retire superseded skills and references directly into `~/.gemini/archive/YYYY-MM/` (never stage `backup/` inside `~/.gemini/config/`), and keep temporary artifacts inside `<project>/tmp/` (e.g. `C:\Users\johng\source\repos\RPGlitch\tmp\`), never `.agents/scratchpad/` or repo root.
+7. **GitHub Alerts**: Use `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, and `> [!CAUTION]` sparingly for scannable callouts in docs and `PITFALLS.md`.
+8. **Multi-Domain Scope & Clear Tiebreakers**: Load every domain skill relevant to the parts of the task you are actively touching—do not force an artificial one-skill-per-turn cap on cross-cutting work—while keeping unrelated skill bodies out of context and stating explicit `"Do NOT use for..."` boundaries where sibling skills overlap.
 
 ## 2. Built-in Platform Delegation (Zero Duplication)
 

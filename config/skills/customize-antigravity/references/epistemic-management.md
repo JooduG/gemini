@@ -13,7 +13,7 @@ To prevent canon degradation, all Antigravity workspaces enforce the **Three-Tie
 
 ```mermaid
 flowchart TD
-    T1["Tier 1: Ephemeral Exhaust<br>(.agents/scratchpad/worklog.md, tmp/**)"] -->|"Review & Repetition"| T2["Tier 2: Empirical Scar Tissue<br>(Co-located PITFALLS.md, MISTAKES.md)"]
+    T1["Tier 1: Ephemeral Exhaust<br>(&lt;project&gt;/tmp/**)"] -->|"Review & Repetition"| T2["Tier 2: Empirical Scar Tissue<br>(Co-located PITFALLS.md, MISTAKES.md)"]
     T2 -->|"4-5x Occurrences"| T3["Tier 3: Verified Canon & CI<br>(GEMINI.md, ARCHITECTURE.md, CI Tests)"]
 ```
 
@@ -23,14 +23,14 @@ flowchart TD
 
 ### Tier 1: Ephemeral Exhaust & Mutable Scratchpad
 
-* **Location**: `.agents/scratchpad/worklog.md`, `.agents/scratchpad/compact-state.json`, `tmp/**`.
+* **Location**: `<project>/tmp/**` (for example, `C:\Users\johng\source\repos\RPGlitch\tmp\`). Never use `.agents/scratchpad/` or repository root.
 * **Access Authority**: Worker agent sessions have append-only write authority.
 * **Retrieval Mode**: Never indexed at session initialization; gitignored.
 * **Format**:
 
-  ```markdown
-  - [2026-10-19T22:30Z] [worker-session] Pitfall candidate: Express middleware mutated req.body before signature verification.
-  ```
+```markdown
+- [2026-10-19T22:30Z] [worker-session] Pitfall candidate: Express middleware mutated req.body before signature verification.
+```
 
 * **Lifecycle**: Ephemeral. Pruned or cleared upon session handoff or task completion.
 
@@ -64,18 +64,18 @@ Every entry in `PITFALLS.md` or `MISTAKES.md` must be structured into three expl
 
 - **Trigger**: Rendering user-provided markdown or rich text strings inside Svelte components.
 - **Wrong Behavior (Root Cause)**: Injecting unsanitized HTML via `{@html raw_content}`.
-  ```svelte
-  <!-- Bad: Direct XSS vulnerability -->
-  <div class="prose">{@html user_input}</div>
-  ```
 
-* **Correct Behavior (Prevention Rule)**: Always pipe untrusted HTML through `DOMPurify.sanitize()` before passing to `{@html}`.
+   ```svelte
+   <!-- Bad: Direct XSS vulnerability -->
+   <div class="prose">{@html user_input}</div>
+   ```
 
-  ```svelte
-  <!-- Good: Sanitized prior to template evaluation -->
-  <div class="prose">{@html DOMPurify.sanitize(user_input)}</div>
-  ```
+- **Correct Behavior (Prevention Rule)**: Always pipe untrusted HTML through `DOMPurify.sanitize()` before passing to `{@html}`.
 
+   ```svelte
+   <!-- Good: Sanitized prior to template evaluation -->
+   <div class="prose">{@html DOMPurify.sanitize(user_input)}</div>
+   ```
 ````
 
 ---
@@ -117,13 +117,21 @@ flowchart TD
     Golden --> FutureRuns["Future runs load 1-2 golden examples on demand"]
 ```
 
-1. **Failure / Correction (Tier 2 Capture)**:
+1. **Failure / Correction (Tier 2 Capture)**
    * When the user corrects how a step was performed, never mutate `SKILL.md` arbitrarily.
    * Record the failure in the skill's co-located `PITFALLS.md` following the **Triadic Entry Format**. Increment the occurrence counter.
    * When an entry reaches **4 to 5 occurrences**, it graduates out of prose into an automated verification check or constitutional law (`Tier 3`).
-2. **Procedural Optimization (Deletion-Tested Updates)**:
+2. **Procedural Optimization (Deletion-Tested Updates)**
    * When refining steps, update the specific `references/` leaf rather than bloating `SKILL.md`.
    * Run the **Deletion Test**: for every paragraph, sentence, and rule added, remove any existing text that no longer changes agent behavior.
-3. **Golden Output Capture (`examples/`)**:
+3. **Golden Output Capture (`examples/`)**
    * When the user praises an output as genuinely good, save it directly to `examples/<short-slug>.md` with frontmatter recording the prompt, metrics, and domain parameters.
    * Instruct the skill to retrieve 1–2 golden examples during execution rather than flooding context with all past samples.
+
+## 6. Post-Compaction Reorientation
+
+Context compaction can summarize away earlier decisions or active task state. After compaction or when resuming an interrupted session:
+
+1. Check any active notes or logs in `<project>/tmp/` (for example, `C:\Users\johng\source\repos\RPGlitch\tmp\`) if present.
+2. Run a read-only `git status --short` check.
+3. State a brief status summary (current goal, active files, blockers, next step) before editing code.

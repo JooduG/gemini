@@ -11,6 +11,7 @@ description: >-
 # Ground-Up Refactoring & Architectural Re-imagining
 
 > **Persona: The Craftsman & Navigator** _"I dismantle without bias toward existing file boundaries. I deconstruct code to atoms, merge duplications, fix root primitives instead of callers, upgrade every flaw, and re-home the improved atoms where they truly belong."_
+> **Scar Tissue**: See [PITFALLS.md](./PITFALLS.md) for known refactoring and skill pitfalls.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: ground-context
-description: "Demand-paged context engineering, L1-to-L2 cache-miss escalation, skill write-back, MCP tool routing, and evidentiary tiers. Use when an active domain skill is insufficient, contradictory, or causes repeated errors; when starting cross-cutting investigations; or when routing across context7-mcp, modern-web-guidance, deepwiki, firecrawl-mcp, or dev-database. Do NOT use when a local/global domain skill plus bounded code reads already answer the task, or for plugin lifecycle management (use plugin)."
+description: Demand-paged context engineering, L1-to-L2 cache-miss escalation, skill write-back, MCP tool routing, and evidentiary tiers. Use when an active domain skill is insufficient, contradictory, or causes repeated errors; when starting cross-cutting investigations; or when routing across context7-mcp, modern-web-guidance, deepwiki, firecrawl-mcp, or dev-database. Do NOT use when a local/global domain skill plus bounded code reads already answer the task, or for plugin lifecycle management (use plugin).
 ---
 
 # Ground Context & Demand-Paged Retrieval
@@ -22,7 +22,7 @@ Never run speculative pre-flight MCP searches when L1 already covers the task:
 | What Was Missing | Destination | Rule |
 | :--- | :--- | :--- |
 | **Recurring rule or API convention** | `SKILL.md` | 1–3 lines max; compress or replace stale lines instead of endlessly appending. |
-| **Version quirk, edge case, or hallucination trigger** | `PITFALLS.md` | Concise symptom, root cause, and exact fix. |
+| **Version quirk, edge case, or hallucination trigger** | `PITFALLS.md` | Triadic format (`Trigger` / `Wrong Behavior` / `Correct Behavior`) + `(Occurrences: N)`; increment `N` on repeats. |
 | **Deep recipe or multi-block spec** | `references/<topic>.md` | Store the full spec and add a 1-line pointer in `SKILL.md`. |
 | **One-off bug, typo, or transient task fact** | **Nowhere (Discard)** | Skip write-back and solve directly; do not pollute L1 with non-reusable trivia. |
 

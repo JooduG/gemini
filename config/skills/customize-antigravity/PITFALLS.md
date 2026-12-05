@@ -46,7 +46,7 @@
 
 ---
 
-### `[PF-006]` Windows UTF-8 BOM Crash in Go Parser (Occurrences: 4 (Enforced by audit-customizations.js))
+### `[PF-006]` Windows UTF-8 BOM Crash in Go Parser (Graduated -> audit-customizations.js)
 
 - **Trigger**: Generating or editing `plugin.json`, `SKILL.md`, or `agents/*.md` on Windows using PowerShell `Set-Content`, `Out-File`, or standard redirection (`>`).
 - **Wrong Behavior (Root Cause)**: Windows PowerShell prepends a UTF-8 Byte Order Mark (`0xEF, 0xBB, 0xBF`) or writes UTF-16LE. Antigravity's Go language server fails to parse the JSON or YAML frontmatter, silently dropping the plugin, skill, or agent from discovery without an explicit compiler error.

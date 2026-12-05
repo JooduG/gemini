@@ -15,10 +15,16 @@ When completing tracked sprint milestones, feature increments, or when explicitl
 
 When creating new sovereign source files (`.js`, `.ts`, `.svelte`, or plain `.md` files without YAML frontmatter):
 
-> **Exclusion**: Files with YAML frontmatter (`SKILL.md`, `agents/*.md`) must **never** include HTML comment header or changelog footer blocks.
+> [!IMPORTANT]
+> Files with YAML frontmatter (`SKILL.md`, `agents/*.md`) must **never** include HTML comment header or changelog footer blocks.
 
 1. **Instructional Header Block**: Top comment block (`/** ... */` or `<!-- ... -->`) explaining purpose, schema/props, dependencies, modification rules, and cross-file sync requirements.
 2. **Top-100-Line Compaction Invariants**: Place non-negotiable constraints, safety guardrails, schema roots, and primary dispatch tables within the top 100 lines so they survive context compaction.
 3. **One-Hop Reference Boundary**: Link directly to targeted reference leaves (`references/guide.md`) or scripts (`scripts/run.js`) — never construct multi-hop link chains.
 4. **Organized Body**: Core logic or component definition, separating distinct sections with clean dividers (`// -----------------------------------------------------------------------------`).
 5. **Changelog Footer**: Bottom comment block documenting historical refactors and rationale; append new entries rather than deleting prior history.
+
+## 3. GitHub Alerts & Temporary Files
+
+- **Temporary Files**: Write scratch scripts, logs, and previews into `<project>/tmp/` (e.g., `C:\Users\johng\source\repos\RPGlitch\tmp\`), never repository root or `.agents/scratchpad/`.
+- **GitHub Alerts**: Use `> [!NOTE]` for skimmable context, `> [!TIP]` for shortcuts, `> [!IMPORTANT]` for hard rules or invariants, `> [!WARNING]` for parser/environment gotchas, and `> [!CAUTION]` for destructive or high-risk actions. Keep alerts brief so they aid scanning rather than cluttering prose.
