@@ -4,7 +4,7 @@
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/chrome-devtools-plugin",
         "marketplace": "antigravity-plugins-official",
-        "version": "1.10.1"
+        "version": "1.14.0"
       }
     },
     "context7": {
@@ -35,7 +35,7 @@
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/gcalendar",
         "marketplace": "antigravity-plugins-official",
-        "version": "0.0.9"
+        "version": "0.0.10"
       }
     },
     "gdocs": {
@@ -46,7 +46,7 @@
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/gdocs",
         "marketplace": "antigravity-plugins-official",
-        "version": "0.0.10"
+        "version": "0.0.11"
       }
     },
     "gdrive": {
@@ -54,7 +54,7 @@
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/gdrive",
         "marketplace": "antigravity-plugins-official",
-        "version": "0.0.12"
+        "version": "0.0.13"
       }
     },
     "gmail": {
@@ -65,7 +65,7 @@
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/gmail",
         "marketplace": "antigravity-plugins-official",
-        "version": "0.0.8"
+        "version": "0.0.9"
       }
     },
     "gsheets": {
@@ -76,7 +76,7 @@
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/gsheets",
         "marketplace": "antigravity-plugins-official",
-        "version": "0.0.9"
+        "version": "0.0.10"
       }
     },
     "gslides": {
@@ -87,17 +87,17 @@
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/gslides",
         "marketplace": "antigravity-plugins-official",
-        "version": "0.0.9"
+        "version": "0.0.10"
       }
     },
     "modern-web-guidance-plugin": {
       "installProvenance": {
-        "installedAt": "2026-11-30T22:48:21.255838800Z"
+        "installedAt": "2026-12-06T15:54:34.286599600Z"
       },
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/modern-web-guidance-plugin",
         "marketplace": "antigravity-plugins-official",
-        "version": "1.0.3"
+        "version": "1.0.4"
       }
     },
     "notion": {
@@ -128,8 +128,8 @@
   },
   "userSettings": {
     "artifactReviewMode": "ARTIFACT_REVIEW_MODE_AUTO",
-    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_AUTO",
-    "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_ALWAYS_ASK",
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
+    "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_TURBO",
     "contextUsageIndicatorEnabled": true,
     "conversationWidth": "CONVERSATION_WIDTH_DEFAULT",
     "customThemeSeedsDark": {
@@ -144,7 +144,7 @@
       ]
     },
     "enableSoundsForSpecialEvents": true,
-    "enableTerminalSandbox": true,
+    "enableTerminalSandbox": false,
     "globalPermissionGrants": {
       "allow": [
         "execute_url(localhost)",
@@ -389,17 +389,28 @@
         "write_file(C:/Users/johng/.gemini/config/skills/tailwind/SKILL.md)",
         "write_file(C:/Users/johng/.gemini/config/skills/stitch/SKILL.md)",
         "write_file(C:/Users/johng/.gemini/config/skills/customize-antigravity/scripts/audit-customizations.js)",
-        "write_file(C:/Users/johng/.gemini/config/skills/customize-antigravity/references/skills.md)"
+        "write_file(C:/Users/johng/.gemini/config/skills/customize-antigravity/references/skills.md)",
+        "command(Copy-Item -Path \"$env:USERPROFILE\\.agents\\skills\\modern-web-guidance\\*\" -Destination \"$env:USERPROFILE\\.gemini\\config\\plugins\\modern-web-guidance-plugin\\skills\\modern-web-guidance\\\" -Recurse -Force ; if ($?) { Remove-Item -Path \"$env:USERPROFILE\\.agents\\skills\\modern-web-guidance\" -Recurse -Force })",
+        "write_file(C:/Users/johng/.gemini/config/plugins/modern-web-guidance-plugin/skills/modern-web-guidance/SKILL.md)",
+        "command(npx -y modern-web-guidance@latest legacy-scan src --json)",
+        "write_file(C:/Users/johng/.gemini/config/skills/tailwind/PITFALLS.md)",
+        "mcp(perchance-plugin_perchance/perchance_status)",
+        "command(@'\nconst fs = require(\"fs\");\nconst p = \"C:\\\\Users\\\\johng\\\\.gemini\\\\config\\\\plugins\\\\perchance-plugin\\\\scripts\\\\perchance-core.cjs\";\nlet src = fs.readFileSync(p, \"utf8\");\nconst countBefore = (src.match(/perch_start/g) || []).length;\nsrc = src.replace(/perch_start/g, \"perchance_start\");\nsrc = src.replace(\n  /Fix: perch_navigate https:\\/\\/upload\\.perchance\\.org\\/embed \\(top-level, let the challenge clear\\), perchance_start force:true, then re-upload\\./,\n  \"Fix: open https://upload.perchance.org/embed in your browser to clear the Cloudflare challenge, restart the session with perchance_start (force: true), then re-upload.\"\n);\nfs.writeFileSync(p, src, \"utf8\");\nconsole.log(\"Replaced perch_start occurrences:\", countBefore);\n'@ | node -)",
+        "write_file(C:/Users/johng/.gemini/config/plugins/perchance-plugin/scripts/perchance-tools.mjs)",
+        "write_file(C:/Users/johng/.gemini/config/plugins/perchance-plugin/app/studio.css)",
+        "write_file(C:/Users/johng/.gemini/config/plugins/perchance-plugin/app/studio.mjs)",
+        "write_file(C:/Users/johng/.gemini/config/plugins/perchance-plugin/scripts/verify-plugin.mjs)",
+        "mcp(perchance-plugin_perchance/perchance_swarm)"
       ],
       "deny": [
         "write_file(C:\\Users\\johng\\source\\repos\\RPGlitch\\src\\media\\design.css)"
       ]
     },
-    "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ASK",
+    "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
     "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M527",
     "orchestratorModel": "MODEL_PLACEHOLDER_M534",
     "permissionGrantsV2Migrated": true,
-    "permissionPreset": "AGENT_PERMISSION_PRESET_AUTO",
+    "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
     "remoteControlHostname": "becka-super-rocket",
     "sandboxEnabledAtV2Migration": false,
     "themeMode": "THEME_MODE_INHERIT",

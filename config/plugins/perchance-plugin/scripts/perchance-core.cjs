@@ -399,7 +399,7 @@ class PerchanceSession {
       // Fall through to the ladder when the page is CF-blocked or the editor
       // views are gone — a plain re-call must actually escalate (fix: the old
       // fast path returned ok:true + cfBlocked:true forever, so the advertised
-      // "call perch_start again" recovery never ran).
+      // "call perchance_start again" recovery never ran).
       if (!s.cfBlocked && s.hasOutputView && s.hasModelView) {
         return { ok: true, alreadyLoaded: true, ms: Date.now() - t0, ...s };
       }
@@ -425,12 +425,12 @@ class PerchanceSession {
       ok: true, generator: name, collabKey, url, headed: this.headed, engine: this.engine,
       effectiveEngine: this.effectiveEngine || this.engine,
       docsReady: st.hasOutputView, recoveryStep: r.step, attempts: r.attempts, ms: Date.now() - t0,
-      ...(this.ready ? {} : { warning: 'Editor docs not fully ready — try perch_start again.' }),
+      ...(this.ready ? {} : { warning: 'Editor docs not fully ready — try perchance_start again.' }),
     };
   }
 
   async status() {
-    if (!this.page) return { ok: true, running: false, engine: this.engine, hint: 'call perch_start first' };
+    if (!this.page) return { ok: true, running: false, engine: this.engine, hint: 'call perchance_start first' };
     this._touch();
     const cfNow = await isCfBlocked(this.page);
     const pageState = await evalMain(this.page, () => {
@@ -456,7 +456,7 @@ class PerchanceSession {
     };
     if (cfNow) {
       result.cfBlocked = true;
-      result.warning = 'Cloudflare challenge is blocking the page. Call perch_start again (it escalates automatically).';
+      result.warning = 'Cloudflare challenge is blocking the page. Call perchance_start again (it escalates automatically).';
     }
     return result;
   }
@@ -483,7 +483,7 @@ class PerchanceSession {
   // via the public API. NO browser, NO Cloudflare risk, ~1-2s.
   apiData({ name = null } = {}) {
     const gen = name || this.generator;
-    if (!gen) throw new Error('no generator — pass name or call perch_start first');
+    if (!gen) throw new Error('no generator — pass name or call perchance_start first');
     const data = this._curlJson('https://perchance.org/api/getGeneratorPageData',
       JSON.stringify({ generatorName: gen }));
     return (data && data.generator) || {};
@@ -513,7 +513,7 @@ class PerchanceSession {
 
   // ---------------- pane access (live editor) ----------------
   async read({ pane = 'output', offset = 1, limit = 2000 } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     return await evalMain(this.page, ({ pane, offset, limit }) => {
       const v = pane === 'model' ? window.modelTextEditor : window.outputTemplateEditor;
@@ -525,7 +525,7 @@ class PerchanceSession {
   }
 
   async grep({ pattern, pane = null, contextLines = 0, limit = 200 } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     return await evalMain(this.page, ({ pattern, pane, contextLines, limit }) => {
       let re;
@@ -556,13 +556,13 @@ class PerchanceSession {
   }
 
   async edit({ pane = 'output', oldString, newString, replaceAll = false, settle = true, nth = null } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     const res = await evalMain(this.page, ({ pane, oldString, newString, replaceAll, nth }) => {
       const v = pane === 'model' ? window.modelTextEditor : window.outputTemplateEditor;
       if (!v) return { ok: false, error: 'view not ready' };
       if (v.state.doc.length === 0)
-        return { ok: false, error: 'docs not ready (empty doc) — call perch_start again' };
+        return { ok: false, error: 'docs not ready (empty doc) — call perchance_start again' };
       const doc = v.state.doc.toString();
       if (oldString.length === 0) return { ok: false, error: 'empty oldString' };
       const changes = []; let from = 0, count = 0, seen = 0;
@@ -587,7 +587,7 @@ class PerchanceSession {
   }
 
   async write({ pane = 'output', content, settle = true } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     const res = await evalMain(this.page, ({ pane, content }) => {
       const v = pane === 'model' ? window.modelTextEditor : window.outputTemplateEditor;
@@ -600,7 +600,7 @@ class PerchanceSession {
   }
 
   async patch({ changes = [], settle = true } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     const results = [];
     for (const c of changes) results.push(await this.edit({ ...c, settle: false }));
@@ -610,7 +610,7 @@ class PerchanceSession {
   }
 
   async outline({ pane = 'output', limit = 400 } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     return await evalMain(this.page, ({ pane, limit }) => {
       const v = pane === 'model' ? window.modelTextEditor : window.outputTemplateEditor;
@@ -627,7 +627,7 @@ class PerchanceSession {
   }
 
   async copyLines({ fromPane = 'output', startLine, endLine, toPane = null, afterLine = null } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     const dest = toPane || fromPane;
     const fromDoc = await evalMain(this.page, p => {
@@ -663,7 +663,7 @@ class PerchanceSession {
 
   // ---------------- preview: eval / refresh / console ----------------
   async eval({ js, frame = 'preview' } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     const fr = await this._frame(frame);
     try {
@@ -675,7 +675,7 @@ class PerchanceSession {
   }
 
   async refresh() {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     const before = this.diag.console.length;
     {
@@ -709,7 +709,7 @@ class PerchanceSession {
   }
 
   async console({ clear = false } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     const out = {
       ok: true,
@@ -739,7 +739,7 @@ class PerchanceSession {
   // List interactive elements in the live preview so an agent can drive the UI
   // without a screenshot. Each entry carries a CSS selector for perch_click.
   async snapshot({ frame = 'preview', limit = 250, filter = null } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     const fr = await this._frame(frame);
     // NOTE: the callback below is serialized and runs IN THE BROWSER — only
@@ -790,7 +790,7 @@ class PerchanceSession {
   }
 
   async wait({ selector = null, text = null, gone = false, frame = 'preview', timeout = 15000 } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     const fr = await this._frame(frame);
     const t0 = Date.now();
@@ -812,7 +812,7 @@ class PerchanceSession {
   }
 
   async click({ selector, frame = 'preview', timeout = 10000, nth = null } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     if (!selector) throw new Error('missing selector');
     const fr = await this._frame(frame);
@@ -829,7 +829,7 @@ class PerchanceSession {
   }
 
   async type({ selector, text, frame = 'preview', timeout = 10000, submit = false } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     if (!selector) throw new Error('missing selector');
     const fr = await this._frame(frame);
@@ -847,7 +847,7 @@ class PerchanceSession {
   }
 
   async press({ key, frame = 'editor' } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     if (!key) throw new Error('missing key');
     // Keyboard lives on the page (frames have no .keyboard in this build).
@@ -856,7 +856,7 @@ class PerchanceSession {
   }
 
   async setViewport({ width = 1500, height = 950 } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     await this.page.setViewportSize({ width, height });
     const rect = await evalMain(this.page, () => {
@@ -869,7 +869,7 @@ class PerchanceSession {
   }
 
   async shot({ what = 'editor', path: p } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     const out = p || path.join(__dirname, 'perch_shot.png');
     if (what === 'preview') {
@@ -915,9 +915,9 @@ class PerchanceSession {
   //  - the subdomain-clearance recipe: a CF interstitial can never render
   //    inside an iframe, so a blocked embed (e.g. text-generation.perchance.org
   //    inside the ai-text-plugin) is cleared by visiting that URL top-level
-  //    once, waiting out the challenge, then perch_start(force:true).
+  //    once, waiting out the challenge, then perchance_start(force:true).
   async navigate({ url, timeout = 30000 } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     if (!/^https:\/\//.test(url || '')) return { ok: false, error: 'only https:// URLs are allowed' };
     const t0 = Date.now();
@@ -936,7 +936,7 @@ class PerchanceSession {
     return {
       ok: !cf, cfBlocked: cf, elapsedMs: Date.now() - t0, ...info,
       note: cf ? 'challenge did not clear — retry, or open the URL once in a real browser'
-               : 'navigated; call perch_start(force:true) to return to the editor',
+               : 'navigated; call perchance_start(force:true) to return to the editor',
     };
   }
 
@@ -1153,7 +1153,7 @@ class PerchanceSession {
   }
 
   async deleteSrc({ path, timeout = 20000 } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     const bad = this._validSrcName(path);
     if (bad) return { ok: false, error: bad };
@@ -1200,7 +1200,7 @@ class PerchanceSession {
   }
 
   async uploadSrc({ name, content, filePath, url, binary, timeout = 25000, overwrite = false } = {}) {
-    if (!this.page) throw new Error('call perch_start first');
+    if (!this.page) throw new Error('call perchance_start first');
     this._touch();
     const bad = this._validSrcName(name);
     if (bad) return { ok: false, error: bad };
@@ -1335,7 +1335,7 @@ class PerchanceSession {
       error: renamedTo
         ? 'the editor renamed the upload because the name already exists — it landed at ' + renamedTo + '; retry with overwrite:true to replace the original'
         : (mangled
-          ? 'landed in the editor src store but the bytes are CORRUPTED (integrity utf8-mangled): the upload embed (upload.perchance.org) was Cloudflare-blocked, so the panel fell back to UTF-8 text storage, which destroys binary files (stored ' + storeInfo.size + ' bytes vs source ' + src.bytes + '). Text files are unaffected. Fix: perch_navigate https://upload.perchance.org/embed (top-level, let the challenge clear), perch_start force:true, then re-upload.'
+          ? 'landed in the editor src store but the bytes are CORRUPTED (integrity utf8-mangled): the upload embed (upload.perchance.org) was Cloudflare-blocked, so the panel fell back to UTF-8 text storage, which destroys binary files (stored ' + storeInfo.size + ' bytes vs source ' + src.bytes + '). Text files are unaffected. Fix: open https://upload.perchance.org/embed in your browser to clear the Cloudflare challenge, restart the session with perchance_start (force: true), then re-upload.'
           : undefined),
       hint: mangled
         ? 'do not treat this file as uploaded — the staged bytes do not match the source'
@@ -1423,6 +1423,180 @@ class PerchanceSession {
       dsl: code.model,
       html: code.output,
       ms: Date.now() - t0
+    };
+  }
+
+  async aiChat({ action = 'send', message = '', timeout = 90000, newChat = false, limit = 10 } = {}) {
+    if (!this.page) throw new Error('call perchance_start first');
+    this._touch();
+    const t0 = Date.now();
+
+    const readSnapshot = () => evalMain(this.page, (maxItems) => {
+      const panel = document.querySelector('#aiAgentPanelEl');
+      const openBtn = document.querySelector('#perchanceConsoleEl > button[title="Switch to the AI helper"]');
+      const stopBtn = document.querySelector('#aiAgentStopBtn');
+      const sendBtn = document.querySelector('#aiAgentSendBtn');
+      const inputEl = document.querySelector('#aiAgentInputEl');
+      const msgsEl = document.querySelector('#aiAgentMsgsEl');
+
+      const isHidden = (el) => !el || el.hasAttribute('hidden') || getComputedStyle(el).display === 'none';
+      const extractReply = (el) => {
+        const clone = el.cloneNode(true);
+        clone.querySelectorAll('.wc-native-reply-copy').forEach((b) => b.remove());
+        return (clone.innerText || clone.textContent || '').trim();
+      };
+
+      const replies = msgsEl ? Array.from(msgsEl.querySelectorAll(':scope > div.aa-md')).map(extractReply) : [];
+      const folds = msgsEl
+        ? Array.from(msgsEl.querySelectorAll(':scope > div.aa-fold')).map((f) => {
+            const lab = f.querySelector('.aa-lab')?.textContent?.trim() || '';
+            const prev = f.querySelector('.aa-preview')?.textContent?.trim() || '';
+            return lab && prev ? `${lab}: ${prev}` : lab || prev;
+          }).filter(Boolean)
+        : [];
+
+      const messages = [];
+      if (msgsEl) {
+        for (const child of Array.from(msgsEl.children)) {
+          if (child.classList.contains('aa-md')) {
+            const text = extractReply(child);
+            if (text) messages.push({ role: 'assistant', text });
+          } else if (child.classList.contains('aa-fold')) {
+            const lab = child.querySelector('.aa-lab')?.textContent?.trim() || '';
+            const prev = child.querySelector('.aa-preview')?.textContent?.trim() || '';
+            const text = lab && prev ? `${lab}: ${prev}` : lab || prev;
+            if (text) messages.push({ role: 'tool', text });
+          } else if (!child.className && child.style && child.style.marginLeft === 'auto') {
+            const text = (child.innerText || child.textContent || '').trim();
+            if (text) messages.push({ role: 'user', text });
+          }
+        }
+      }
+
+      return {
+        panelPresent: !!panel,
+        open: !!panel && !isHidden(panel),
+        canOpen: !!openBtn && !isHidden(openBtn),
+        busy: !!stopBtn && !isHidden(stopBtn),
+        sendDisabled: !sendBtn || !!sendBtn.disabled,
+        hasInput: !!inputEl,
+        replyCount: replies.length,
+        foldCount: folds.length,
+        replies,
+        folds,
+        messages: messages.slice(-(maxItems || 10)),
+      };
+    }, limit);
+
+    if (action === 'status') {
+      const snap = await readSnapshot();
+      return {
+        ok: true,
+        generator: this.generator,
+        panelPresent: snap.panelPresent,
+        open: snap.open,
+        busy: snap.busy,
+        replyCount: snap.replyCount,
+        lastReply: snap.replies.length ? snap.replies[snap.replies.length - 1] : null,
+      };
+    }
+
+    if (action === 'read') {
+      const snap = await readSnapshot();
+      return {
+        ok: true,
+        generator: this.generator,
+        busy: snap.busy,
+        messages: snap.messages,
+      };
+    }
+
+    if (action === 'stop') {
+      const stopped = await evalMain(this.page, () => {
+        const stopBtn = document.querySelector('#aiAgentStopBtn');
+        const hidden = !stopBtn || stopBtn.hasAttribute('hidden') || getComputedStyle(stopBtn).display === 'none';
+        if (!hidden) {
+          stopBtn.click();
+          return true;
+        }
+        return false;
+      });
+      return { ok: true, stopped };
+    }
+
+    if (!message || !String(message).trim()) {
+      return { ok: false, error: "Missing 'message' for perchance_ai send." };
+    }
+
+    // Ensure AI helper panel is open
+    await evalMain(this.page, () => {
+      const openBtn = document.querySelector('#perchanceConsoleEl > button[title="Switch to the AI helper"]');
+      if (openBtn && !openBtn.hasAttribute('hidden') && getComputedStyle(openBtn).display !== 'none') {
+        openBtn.click();
+      }
+    });
+
+    const waitStart = Date.now();
+    while (Date.now() - waitStart < 5000) {
+      const s = await readSnapshot();
+      if (s.open && s.hasInput) break;
+      await this.page.waitForTimeout(200);
+    }
+
+    if (newChat) {
+      await evalMain(this.page, () => {
+        const btn = document.querySelector('#aiAgentNewChatBtn');
+        if (btn) btn.click();
+      });
+      await this.page.waitForTimeout(300);
+    }
+
+    const before = await readSnapshot();
+    if (!before.hasInput) {
+      return { ok: false, error: 'Perchance AI helper input (#aiAgentInputEl) not found.' };
+    }
+    if (before.busy) {
+      return { ok: false, error: 'Perchance AI helper is busy. Wait or call perchance_ai with action: "stop".' };
+    }
+
+    await evalMain(this.page, (text) => {
+      const inputEl = document.querySelector('#aiAgentInputEl');
+      const sendBtn = document.querySelector('#aiAgentSendBtn');
+      if (!inputEl || !sendBtn) throw new Error('AI helper input or send button missing');
+      inputEl.value = text;
+      inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+      inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+      sendBtn.click();
+    }, String(message));
+
+    let timedOut = false;
+    let idleSince = null;
+    let after = before;
+    while (Date.now() - t0 < timeout) {
+      await this.page.waitForTimeout(500);
+      after = await readSnapshot();
+      if (!after.busy && !after.sendDisabled) {
+        if (after.replyCount > before.replyCount) break;
+        if (!idleSince) idleSince = Date.now();
+        if (Date.now() - idleSince > 3000) break;
+      } else {
+        idleSince = null;
+      }
+    }
+    if (Date.now() - t0 >= timeout && after.busy) timedOut = true;
+
+    await this.page.waitForTimeout(400);
+    after = await readSnapshot();
+    const newReplies = after.replies.slice(before.replyCount);
+    const newFolds = after.folds.slice(before.foldCount);
+
+    return {
+      ok: true,
+      generator: this.generator,
+      reply: newReplies.join('\n\n'),
+      toolSteps: newFolds,
+      timedOut,
+      ms: Date.now() - t0,
     };
   }
 

@@ -1,7 +1,7 @@
 ---
 name: perchance-editor
 description: >-
-  Operating manual for the Perchance MCP server (17 model tools), Perchance Studio
+  Operating manual for the Perchance MCP server (18 model tools), Perchance Studio
   MCP App, Companion Bridge sidecar, AST static analyzer, and single-file bundle
   deployment (`<= 4.00 MB`). Use when pulling, reading, editing, AST-linting
   (`perchance_analyze`), live-testing, or deploying a Perchance.org generator
@@ -16,18 +16,19 @@ description: >-
 
 Reads and AST analysis are browser-free: `perchance_pull` caches `main.pjs` and `index.html` under `${PLUGIN_DATA}/mirrors/<name>` in ~1s. Use `perchance_start` (Playwright) or the Companion Bridge (`127.0.0.1:8765`) for live edits, UI testing, and bundle deployment.
 
-## Consolidated Tool Map (17 Model Tools)
+## Consolidated Tool Map (18 Model Tools)
 
 | Category | Tools | Capabilities |
 | :--- | :--- | :--- |
-| **Studio UI** | `perchance_studio` | Opens Perchance Studio (`aux_pane` + `global` sidebar) with Bridge, AST, Logs, and Deploy tabs. |
+| **Studio UI** | `perchance_studio` | Single-screen, tab-free Generator Workspace (`aux_pane` + `global` sidebar) with live tab/mirror chips, Code Check, live Weld actions, and collapsible Deploy/Logs drawers. |
 | **Session & Status** | `perchance_start`, `perchance_status`, `perchance_stop` | Firefox Playwright session (Cloudflare clearance); unified Playwright + Companion Bridge + mirror status. |
 | **Code & Mirrors** | `perchance_pull`, `perchance_read`, `perchance_edit` | Browser-free mirror fetch; numbered line/regex reads; surgical `changes` hunks or full-pane writes with Yjs settle. |
 | **Virtual Store** | `perchance_files` | `src/` management (`action: "list" \| "read" \| "write" \| "delete"`). |
 | **Testing & UI** | `perchance_refresh`, `perchance_snapshot`, `perchance_interact`, `perchance_evaluate` | Preview reload, interactive element snapshot, click/type/wait/press/screenshot, JS eval. |
+| **Perchance AI Helper** | `perchance_ai` | Send prompts to Perchance's built-in `#aiAgentPanelEl` sidebar in `#edit`, read replies/tool steps, check status, or stop (`send`, `read`, `status`, `stop`). |
 | **Diagnostics** | `perchance_logs` | Syntax errors, runtime page errors, and console tail (`clear: true` resets). Renders inline Studio card. |
-| **Analysis & Grammar** | `perchance_get_primer`, `perchance_analyze` | Weld Core DSL primer; AST lint, identifier usage search, variety stats. Renders inline Studio card. |
-| **Companion Bridge** | `perchance_swarm` | Live browser tab actions via Weld userscript: `read_source`, `propose_edit`, `proposal_status`, `sample`. |
+| **Analysis & Grammar** | `perchance_get_primer`, `perchance_analyze` | Weld Core DSL primer; checks connected Weld tabs first, then Playwright/mirrors for AST lint, usage search, and variety stats. Renders inline Studio card. |
+| **Companion Bridge** | `perchance_swarm` | Live browser tab actions via Weld userscript: `read_source`, `propose_edit`, `proposal_status`, `sample`, `findings`, `outline`, `find_usages`, `search`, `imports`, `html_map`. |
 | **Deployment** | `perchance_deploy` | Companion-first single-file HTML deploy (`<= 4.00 MB`) with Playwright fallback. Renders inline Studio card. |
 
 ---

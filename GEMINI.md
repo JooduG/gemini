@@ -18,6 +18,7 @@
 - State assumptions explicitly before implementing; if uncertain, clarify via `ask_question` (for structured choices) or plain text (for yes/no or open inputs).
 - If multiple interpretations exist, present options instead of picking silently.
 - Push back when a simpler approach exists; name what is confusing rather than guessing.
+- **Surface Smells Immediately**: When reading, explaining, or refactoring code and you spot contradictions, redundant branching, or duplicated logic in the touched area, call it out and propose the simplification on the spot—never silently preserve tangled code or wait to be asked.
 
 ### 2. Simplicity First
 
@@ -106,6 +107,4 @@ Apply when creating new files/symbols or explicitly refactoring (match surroundi
 - **Developer Database (`developer-database-plugin`)**: [dev-database](./config/plugins/developer-database-plugin/skills/dev-database/SKILL.md)
 - **EGM Review & Docs (`egm`)**: [egm-write](./config/plugins/egm/skills/egm-write/SKILL.md), [egm-review](./config/plugins/egm/skills/egm-review/SKILL.md), [egm-align](./config/plugins/egm/skills/egm-align/SKILL.md), [egm-studio](./config/plugins/egm/skills/egm-studio/SKILL.md)
 - **Perchance (`perchance-plugin`)**: [perchance-platform](./config/plugins/perchance-plugin/skills/perchance-platform/SKILL.md), [perchance-editor](./config/plugins/perchance-plugin/skills/perchance-editor/SKILL.md), [perchance-plugin-text](./config/plugins/perchance-plugin/skills/perchance-plugin-text/SKILL.md), [perchance-plugin-image](./config/plugins/perchance-plugin/skills/perchance-plugin-image/SKILL.md), [perchance-server-plugin](./config/plugins/perchance-plugin/skills/perchance-server-plugin/SKILL.md), [perchance-storage](./config/plugins/perchance-plugin/skills/perchance-storage/SKILL.md)
-- **Workspace Drive (`gdrive`)**: [gdrive](./config/plugins/gdrive/skills/gdrive/SKILL.md)
-- **Notion Workspace (`notion`)**: [notion-knowledge-capture](./config/plugins/notion/skills/notion-knowledge-capture/SKILL.md), [notion-research-documentation](./config/plugins/notion/skills/notion-research-documentation/SKILL.md), [notion-database-designer](./config/plugins/notion/skills/notion-database-designer/SKILL.md), [notion-planner](./config/plugins/notion/skills/notion-planner/SKILL.md), [notion-organize-my-semester](./config/plugins/notion/skills/notion-organize-my-semester/SKILL.md)
 - **Svelte 5 (`svelte`)**: [svelte-runes](./config/plugins/svelte/skills/svelte-runes/SKILL.md), [svelte-ui-craft](./config/plugins/svelte/skills/svelte-ui-craft/SKILL.md), [svelte-feedback](./config/plugins/svelte/skills/svelte-feedback/SKILL.md)

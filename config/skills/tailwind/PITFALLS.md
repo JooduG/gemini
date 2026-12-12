@@ -33,3 +33,9 @@
 - **Trigger**: Porting React/Radix component examples into a Svelte 5 codebase.
 - **Wrong Behavior (Root Cause)**: Adds unnecessary `clsx`/`tailwind-merge` runtime dependencies and boilerplate wrappers when Svelte 5 natively compiles array and object `class` expressions.
 - **Correct Behavior (Prevention Rule)**: Use Svelte 5 native `class={["base", active && "bg-primary", className]}` directly on HTML and Bits UI elements; keep `clsx`/`tailwind-merge` strictly for React/JSX projects that already depend on them.
+
+### `[PF-006]` `@theme inline` Shadow Tokens With `var(--color-*)` Ignore `shadow-<color>` Overrides (Occurrences: 1)
+
+- **Trigger**: Defining a `--shadow-*` or `--text-shadow-*` token in `@theme inline` whose color is a CSS variable (e.g. `var(--color-signature)`) and pairing it with `shadow-<color>` / `text-shadow-<color>` modifiers.
+- **Wrong Behavior (Root Cause)**: Tailwind v4 only auto-injects `var(--tw-shadow-color, ...)` / `var(--tw-text-shadow-color, ...)` for literal color values (`oklch(...)`, `#...`, `rgb(...)`). A bare `var(--color-*)` compiles raw without the hook, so color overrides silently do nothing.
+- **Correct Behavior (Prevention Rule)**: Explicitly wrap the fallback variable in Tailwind's color hook inside `@theme inline`: `var(--tw-shadow-color, var(--color-signature))` for box shadows and `var(--tw-text-shadow-color, var(--color-signature))` for text shadows.

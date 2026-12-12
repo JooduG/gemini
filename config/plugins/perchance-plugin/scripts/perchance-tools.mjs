@@ -87,7 +87,7 @@ function normalizeGeneratorSlug(input) {
  * Resolves DSL (main.pjs) and HTML (index.html) source code for a generator.
  */
 async function resolveGeneratorSource(name) {
-  let target = normalizeGeneratorSlug(name) || (session && session.generatorName);
+  let target = normalizeGeneratorSlug(name) || (session && session.generator);
   const mirrorRoot = getMirrorRoot();
 
   if (!target) {
@@ -99,13 +99,14 @@ async function resolveGeneratorSource(name) {
   let html = "";
   let source = "none";
 
-  if (session && session.page && (!name || session.generatorName === name)) {
+  if (session && session.page && (!name || session.generator === name)) {
     try {
       const liveDsl = await session.read({ pane: "model", limit: 20000 });
       const liveHtml = await session.read({ pane: "output", limit: 20000 });
-      if (liveDsl && liveDsl.ok) dsl = liveDsl.lines.map((l) => l.text).join("\n");
-      if (liveHtml && liveHtml.ok) html = liveHtml.lines.map((l) => l.text).join("\n");
-      if (dsl || html) source = `live:${session.generatorName}`;
+      const stripLineNum = (l) => (typeof l === "string" ? l.replace(/^\d+\|/, "") : l?.text || "");
+      if (liveDsl && liveDsl.ok) dsl = liveDsl.lines.map(stripLineNum).join("\n");
+      if (liveHtml && liveHtml.ok) html = liveHtml.lines.map(stripLineNum).join("\n");
+      if (dsl || html) source = `live:${session.generator}`;
     } catch {}
   }
 
@@ -203,11 +204,16 @@ function callBridgeTool(toolName, args = {}) {
 
   return queryCompanionBridge("/mcp/" + token, "POST", postData).then((reply) => {
     if (reply && reply.result && reply.result.content && reply.result.content[0]) {
+      const rawText = reply.result.content[0].text;
+      let parsed = null;
       try {
-        return JSON.parse(reply.result.content[0].text);
-      } catch {
-        return { ok: true, output: reply.result.content[0].text };
+        parsed = JSON.parse(rawText);
+      } catch {}
+      if (reply.result.isError) {
+        const msg = parsed?.error || rawText || "Weld live-tab request failed.";
+        return { ok: false, error: msg, userMessage: String(msg) };
       }
+      return parsed !== null ? parsed : { ok: true, output: rawText };
     }
     return reply;
   });
@@ -228,6 +234,60 @@ async function collectStatusSnapshot() {
 }
 
 async function runAnalysis({ name, min_severity, query_identifier } = {}) {
+  const requestedSlug = normalizeGeneratorSlug(name);
+  const bridgeStatus = await queryCompanionBridge("/status").catch(() => null);
+  const tabs = Array.isArray(bridgeStatus?.tabs) ? bridgeStatus.tabs : [];
+  const matchedTab = requestedSlug
+    ? tabs.find((t) => t.generator === requestedSlug)
+    : !session?.page && tabs.length
+      ? tabs[0]
+      : null;
+
+  if (matchedTab?.generator) {
+    const liveSlug = matchedTab.generator;
+    if (query_identifier) {
+      const usageRes = await callBridgeTool("weld_find_usages", {
+        name: query_identifier,
+        tab: liveSlug,
+      });
+      if (usageRes && usageRes.ok !== false && !usageRes.error) {
+        const hits = usageRes.hits || usageRes.matches || [];
+        return {
+          ok: true,
+          mode: "usage",
+          target: query_identifier,
+          generator: liveSlug,
+          source: `weld:${liveSlug}`,
+          hits,
+          count: hits.length,
+        };
+      }
+    } else {
+      const [findingsRes, outlineRes] = await Promise.all([
+        callBridgeTool("weld_get_findings", {
+          min_severity: min_severity || "info",
+          tab: liveSlug,
+        }),
+        callBridgeTool("weld_get_outline", { tab: liveSlug }),
+      ]);
+      if (findingsRes && findingsRes.ok !== false && Array.isArray(findingsRes.findings)) {
+        return {
+          ok: true,
+          mode: "analyze",
+          generator: liveSlug,
+          source: `weld:${liveSlug}`,
+          stats: outlineRes?.stats,
+          counts: findingsRes.counts,
+          findings: findingsRes.findings,
+          lists: outlineRes?.lists || [],
+          functions: outlineRes?.functions || [],
+          imports: outlineRes?.imports || [],
+          distinctOutputs: outlineRes?.distinct_outputs || null,
+        };
+      }
+    }
+  }
+
   const { dsl, html, generator, source } = await resolveGeneratorSource(name);
   if (!dsl && !html) {
     return {
@@ -237,8 +297,8 @@ async function runAnalysis({ name, min_severity, query_identifier } = {}) {
       error: `No source found for generator '${generator}'. Run perchance_pull or perchance_start first.`,
       userMessage:
         generator && generator !== "unknown"
-          ? `No local copy of "${generator}" yet. Click Re-fetch & Analyze to download it from Perchance.`
-          : "Enter a generator name or Perchance URL (e.g. rpglitchen) and click Analyze.",
+          ? `No local copy of "${generator}" yet. Click Re-download & Check to fetch it from Perchance.org.`
+          : "Enter a generator name or Perchance URL (e.g. rpglitchen) and click Check Code.",
     };
   }
 
@@ -278,6 +338,18 @@ async function runAnalysis({ name, min_severity, query_identifier } = {}) {
 }
 
 async function collectLogs({ clear = false, refresh = false } = {}) {
+  if (!session.page) {
+    return {
+      ok: true,
+      running: false,
+      generator: null,
+      syntaxErrors: [],
+      pageErrors: [],
+      recentConsoleLines: [],
+      droppedConsole: 0,
+      droppedErrors: 0,
+    };
+  }
   if (refresh) {
     await session.refresh().catch(() => {});
   }
@@ -285,7 +357,8 @@ async function collectLogs({ clear = false, refresh = false } = {}) {
   const cons = await session.console({ clear });
   return {
     ok: true,
-    generator: session.generatorName || null,
+    running: true,
+    generator: session.generator || null,
     syntaxErrors: errs.syntaxErrors || [],
     pageErrors: errs.pageErrors || [],
     recentConsoleLines: cons.console || [],
@@ -546,6 +619,27 @@ export const TOOLS = [
       required: ["js"],
     },
   },
+  {
+    name: "perchance_ai",
+    title: "Chat With Perchance AI Helper",
+    description:
+      "Send prompts to Perchance's built-in AI coding assistant sidebar in #edit, read its replies/tool steps, check status, or stop a running task.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        action: {
+          type: "string",
+          enum: ["send", "read", "status", "stop"],
+          description: "Action: 'send' (prompt + wait for reply), 'read' (recent messages), 'status' (open/busy/lastReply), 'stop' (abort current task). Default 'send'",
+        },
+        message: { type: "string", description: "Prompt to send (for action: 'send')" },
+        newChat: { type: "boolean", description: "Start a fresh AI helper chat before sending. Default false" },
+        timeout: { type: "integer", description: "Max wait in ms for reply. Default 90000" },
+        limit: { type: "integer", description: "Max recent messages to return for 'read'. Default 10" },
+      },
+      required: [],
+    },
+  },
 
   // 5. Diagnostics & Logging
   {
@@ -600,20 +694,40 @@ export const TOOLS = [
     name: "perchance_swarm",
     title: "Companion Bridge Actions",
     description:
-      "Interact directly with your live browser tab via the Companion Bridge. Actions: 'read_source', 'propose_edit' (visual diff in Weld drawer), 'proposal_status', 'sample' (reroll variety stats).",
+      "Interact directly with your live browser tab via the Companion Bridge. Actions: 'read_source', 'propose_edit' (visual diff in Weld drawer), 'proposal_status', 'sample' (reroll variety stats), 'findings' (live unsaved diagnostics), 'outline' (lists/functions/distinct outputs), 'find_usages' (cross-panel references), 'search' (text search), 'imports' (import tree & sizes), 'html_map' (DOM IDs, functions, root.* calls, storage keys, hosts).",
     inputSchema: {
       type: "object",
       properties: {
         action: {
           type: "string",
-          enum: ["read_source", "propose_edit", "proposal_status", "sample"],
+          enum: [
+            "read_source",
+            "propose_edit",
+            "proposal_status",
+            "sample",
+            "findings",
+            "outline",
+            "find_usages",
+            "search",
+            "imports",
+            "html_map",
+          ],
           description: "Bridge action to execute in live tab",
         },
         tab: { type: "string", description: "Generator slug (defaults to first active tab)" },
         pane: {
           type: "string",
-          enum: ["dsl", "html"],
-          description: "Target editor pane ('dsl' or 'html')",
+          enum: ["dsl", "html", "both"],
+          description: "Target editor pane ('dsl', 'html', or 'both')",
+        },
+        query: {
+          type: "string",
+          description: "Identifier name (for 'find_usages') or search text (for 'search')",
+        },
+        min_severity: {
+          type: "string",
+          enum: ["error", "warn", "info"],
+          description: "Minimum severity for 'findings' (default 'warn')",
         },
         edits: {
           type: "array",
@@ -731,6 +845,25 @@ export const TOOLS = [
     },
     _meta: APP_ONLY_META,
   },
+  {
+    name: "perchance_app_weld",
+    title: "Studio Live Weld Action",
+    description: "App-only: run live Weld Companion tab inspection (html_map, outline, imports, sample, search).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        action: {
+          type: "string",
+          enum: ["html_map", "outline", "imports", "sample", "search"],
+        },
+        tab: { type: "string" },
+        query: { type: "string" },
+        sample_count: { type: "integer" },
+      },
+      required: ["action"],
+    },
+    _meta: APP_ONLY_META,
+  },
 ];
 
 // ----------------------------- Dispatch Implementation -----------------------------
@@ -738,7 +871,7 @@ export const DISPATCH = {
   // Studio Entrypoint
   perchance_studio: async (a = {}) => {
     const snap = await collectStatusSnapshot();
-    const target = normalizeGeneratorSlug(a.generator) || snap.session?.generatorName || snap.mirrors?.[0]?.name;
+    const target = normalizeGeneratorSlug(a.generator) || snap.session?.generator || snap.mirrors?.[0]?.name;
     let analysis = null;
     if (target) {
       const res = await runAnalysis({ name: target }).catch(() => null);
@@ -796,7 +929,7 @@ export const DISPATCH = {
 
   // Code Access
   perchance_pull: async (a = {}) => {
-    const name = normalizeGeneratorSlug(a.name) || (session && session.generatorName);
+    const name = normalizeGeneratorSlug(a.name) || (session && session.generator);
     const dir = a.dir || (name ? path.join(getMirrorRoot(), name) : undefined);
     return await session.pull({ ...a, ...(name ? { name } : {}), ...(dir ? { dir } : {}) });
   },
@@ -863,6 +996,7 @@ export const DISPATCH = {
   perchance_refresh: () => session.refresh(),
   perchance_snapshot: (a) => session.snapshot(a || {}),
   perchance_evaluate: (a) => session.eval(a),
+  perchance_ai: (a = {}) => session.aiChat(a),
   perchance_interact: async (a) => {
     if (!a || !a.action) return { ok: false, error: "Missing 'action' parameter." };
     switch (a.action) {
@@ -955,6 +1089,27 @@ export const DISPATCH = {
           count: a.sample_count || 15,
           tab: a.tab,
         });
+      case "findings":
+        return await callBridgeTool("weld_get_findings", {
+          min_severity: a.min_severity || "warn",
+          tab: a.tab,
+        });
+      case "outline":
+        return await callBridgeTool("weld_get_outline", { tab: a.tab });
+      case "find_usages":
+        if (!a.query) return { ok: false, error: "Missing 'query' parameter for find_usages." };
+        return await callBridgeTool("weld_find_usages", { name: a.query, tab: a.tab });
+      case "search":
+        if (!a.query) return { ok: false, error: "Missing 'query' parameter for search." };
+        return await callBridgeTool("weld_search", {
+          query: a.query,
+          pane: a.pane,
+          tab: a.tab,
+        });
+      case "imports":
+        return await callBridgeTool("weld_get_imports", { tab: a.tab });
+      case "html_map":
+        return await callBridgeTool("weld_get_html_map", { tab: a.tab });
       default:
         return { ok: false, error: `Unknown swarm action: ${a.action}` };
     }
@@ -973,7 +1128,18 @@ export const DISPATCH = {
         fs.existsSync(path.join(mirrorDir, "main.pjs")) ||
         fs.existsSync(path.join(mirrorDir, "index.html"));
       if (a.pull || !hasMirror) {
-        await session.pull({ name: slug, dir: mirrorDir }).catch(() => {});
+        try {
+          await Promise.resolve(session.pull({ name: slug, dir: mirrorDir }));
+        } catch (pullErr) {
+          if (!hasMirror) {
+            return {
+              ok: false,
+              generator: slug,
+              error: String(pullErr?.message || pullErr),
+              userMessage: `Could not download "${slug}" from Perchance.org. Check that the generator name is spelled correctly and public.`,
+            };
+          }
+        }
       }
     }
     return await runAnalysis({ ...a, name: slug || a.name });
@@ -996,5 +1162,20 @@ export const DISPATCH = {
       return { ok: !!deploy.ok, preflight, bridge, deploy };
     }
     return { ok: true, preflight, bridge };
+  },
+  perchance_app_weld: async (a = {}) => {
+    const res = await DISPATCH.perchance_swarm({
+      action: a.action,
+      tab: normalizeGeneratorSlug(a.tab) || a.tab,
+      query: a.query,
+      sample_count: a.sample_count,
+    });
+    if (res && res.ok === false) {
+      return {
+        ...res,
+        userMessage: res.userMessage || res.error || "Live Weld tab action failed.",
+      };
+    }
+    return { ok: true, action: a.action, tab: a.tab || null, result: res };
   },
 };
