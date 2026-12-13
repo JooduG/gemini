@@ -36,8 +36,9 @@ extension_integrity.json
 config/.migrated
 config/projects/**
 config/plugins/**
-!config/plugins/developer-database-plugin/**
-!config/plugins/perchance-plugin/**
+!config/plugins/developer-database/**
+!config/plugins/perchance/**
+!config/plugins/svelte/**
 scribbles.md
 archive/**
 **/.bridge-credentials.json
