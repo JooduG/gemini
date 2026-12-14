@@ -27,6 +27,7 @@
 - No unrequested features, single-use abstractions, speculative configurability, or error handling for impossible internal scenarios.
 - Walk the efficiency ladder before writing code: YAGNI -> existing workspace helpers -> native runtime / Web Platform APIs -> installed dependencies -> minimal new code.
 - **No Speculative Compatibility**: Update all downstream consumers cleanly instead of adding backwards-compatibility shims unless requested.
+- **No Invented Entries or Linter Hacks**: Never invent unrequested tokens, components, classes, abstractions, or dummy entries (including to silence linter warnings) unless explicitly instructed. Report warnings instead of fabricating entries to suppress them.
 - **True Merges Only**: When merging overlapping definitions or outputs for simplicity, eliminate the redundant call/interpolation site so the value is applied once—never preserve duplicate output sites; ask if ownership is unclear.
 - **Data Over Adapters (Single-Table Simplicity)**: Prefer one flat, `deep_freeze`-d declarative table with derived lists (`Object.keys(...).filter(...)`) over nested schemas, dot-path helpers, parallel lookup maps, or per-field wrapper functions. Co-locate per-field rules (quotas/floors, merge behavior, validation/sanitization), share one specialized `description` across UI/LLM/errors by factoring out universal syntax once, use domain names over UI jargon (clean unquoted keys), and delete `< 3`-caller adapters immediately.
 
