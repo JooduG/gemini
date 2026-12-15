@@ -27,6 +27,16 @@
     "elephant-goldfish-model": {
       "enabled": true
     },
+    "firecrawl": {
+      "installProvenance": {
+        "installedAt": "2026-12-15T12:32:41.314404200Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/firecrawl",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "1.8.0"
+      }
+    },
     "gcalendar": {
       "enabled": false,
       "installProvenance": {
@@ -107,7 +117,7 @@
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/modern-web-guidance-plugin",
         "marketplace": "antigravity-plugins-official",
-        "version": "1.0.4"
+        "version": "1.0.5"
       }
     },
     "perchance": {
