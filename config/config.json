@@ -406,7 +406,7 @@
     },
     "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
     "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M526",
-    "orchestratorModel": "MODEL_PLACEHOLDER_M437",
+    "orchestratorModel": "MODEL_PLACEHOLDER_M533",
     "permissionGrantsV2Migrated": true,
     "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
     "remoteControlHostname": "becka-super-rocket",
