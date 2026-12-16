@@ -1,11 +1,19 @@
 ---
 name: ground-context
-description: Demand-paged context engineering, L1-to-L2 cache-miss escalation, skill write-back, MCP tool routing, and evidentiary tiers. Use when an active domain skill is insufficient, contradictory, or causes repeated errors; when starting cross-cutting investigations; or when routing across context7-mcp, modern-web-guidance, deepwiki, firecrawl-mcp, or dev-database. Do NOT use when a local/global domain skill plus bounded code reads already answer the task, or for plugin lifecycle management (use plugin).
+description: "Demand-paged context engineering, L1-to-L2 cache-miss escalation, skill write-back, MCP tool routing, and evidentiary tiers. Use when the user invokes /ground-context or asks to ground an answer in specific files, URLs, or docs; when an active domain skill is insufficient, contradictory, or causes repeated errors; when starting cross-cutting investigations; or when routing across context7-mcp, modern-web-guidance, deepwiki, firecrawl-mcp, or dev-database. Do NOT use for unsolicited pre-flight lookups when a local/global domain skill plus bounded code reads already answer the task, or for plugin lifecycle management (use plugin)."
 ---
 
 # Ground Context & Demand-Paged Retrieval
 
 Treat domain skills as an **L1 cache**. Solve tasks directly from the active domain skill and bounded local code reads first. Escalate to external documentation or archive storage **only on a cache miss**, then write the verified delta back into the skill before finalizing the fix.
+
+## 0. Explicit User Mode (`/ground-context` / "ground context in X")
+
+When the user invokes `/ground-context` or asks to ground an answer in specific sources:
+
+1. **Read/Fetch Named Targets First**: Inspect the user's named files/codebase, URLs, libraries, or MCP sources via the Routing Matrix (defaulting to the active workspace + L1 skill if unspecified)—never answer from training memory alone.
+2. **Cite & Tier Evidence**: Cite exact file paths, line numbers, symbols, or fetched excerpts, and label any gaps as `Inferences` or `Unknowns` (Section 3).
+3. **Skip Write-Back for One-Off Q&A**: Do not edit L1 skills unless the user asks to persist the finding or a durable L1 gap is uncovered.
 
 ## 1. The Demand-Paged Context Loop (L1 -> L2 -> Write-Back)
 

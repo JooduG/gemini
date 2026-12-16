@@ -1,6 +1,9 @@
 {
   "plugins": {
     "chrome-devtools-plugin": {
+      "installProvenance": {
+        "installedAt": "2026-12-16T17:34:51.304782900Z"
+      },
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/chrome-devtools-plugin",
         "marketplace": "antigravity-plugins-official",
@@ -18,14 +21,14 @@
       "enabled": true
     },
     "egm": {
+      "installProvenance": {
+        "installedAt": "2026-12-16T17:32:56.364819600Z"
+      },
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/egm",
         "marketplace": "antigravity-plugins-official",
         "version": "0.1.1"
       }
-    },
-    "elephant-goldfish-model": {
-      "enabled": true
     },
     "firecrawl": {
       "installProvenance": {
@@ -47,7 +50,7 @@
     },
     "google-developer-knowledge": {
       "installProvenance": {
-        "installedAt": "2026-12-13T14:01:12.358090600Z"
+        "installedAt": "2026-12-16T17:50:52.878636900Z"
       },
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/google-developer-knowledge",
@@ -57,7 +60,7 @@
     },
     "modern-web-guidance-plugin": {
       "installProvenance": {
-        "installedAt": "2026-12-06T15:54:34.286599600Z"
+        "installedAt": "2026-12-16T17:35:11.839033Z"
       },
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/modern-web-guidance-plugin",
