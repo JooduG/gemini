@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "skill": "svelte-runes",
+  "evals": [
+    {
+      "id": "migrate-props-derived",
+      "prompt": "Convert this Svelte 4 component using `export let type = 'info'; $: color = type === 'danger' ? 'red' : 'blue';` to Svelte 5.",
+      "assertions": ["svelte-check.mjs lint --strict exits 0", "Uses $props() and $derived(...)"]
+    },
+    {
+      "id": "reactive-collection-set",
+      "prompt": "Create a Svelte 5 tag selector module (`tags.svelte.ts`) that tracks selected string IDs reactively.",
+      "assertions": ["svelte-check.mjs lint --strict exits 0", "Uses SvelteSet from svelte/reactivity, not $state(new Set())"]
+    },
+    {
+      "id": "ssr-safe-context",
+      "prompt": "Share a reactive UserSession class across a SvelteKit layout and child pages without cross-request SSR leaks.",
+      "assertions": ["svelte-check.mjs lint --strict exits 0", "Uses createContext from svelte"]
+    },
+    {
+      "id": "snippets-over-slots",
+      "prompt": "Refactor a Card.svelte component from `<slot name='header' />` and `$$slots` to Svelte 5 snippets.",
+      "assertions": ["svelte-check.mjs lint --strict exits 0", "Uses Snippet type and {@render header?.()}"]
+    },
+    {
+      "id": "attachment-canvas-effect",
+      "prompt": "Attach a D3/Canvas renderer to a `<canvas>` element in Svelte 5 without legacy `use:action` or `onMount`.",
+      "assertions": ["svelte-check.mjs lint --strict exits 0", "Uses {@attach ...} with cleanup callback"]
+    },
+    {
+      "id": "keyed-each-binding",
+      "prompt": "Render an editable list of `{ id, label }` items in Svelte 5 with `bind:value` on each item's label.",
+      "assertions": ["svelte-check.mjs lint --strict exits 0", "Uses keyed {#each items as item (item.id)} without destructuring"]
+    }
+  ]
+}

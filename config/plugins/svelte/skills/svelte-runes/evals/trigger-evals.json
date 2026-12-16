@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "skill": "svelte-runes",
+  "split": { "train": 12, "validation": 8 },
+  "queries": [
+    { "split": "train", "expected": true, "query": "Fix this Svelte 5 component — $derived isn't updating when props change" },
+    { "split": "train", "expected": true, "query": "Migrate Counter.svelte from export let and $: to runes" },
+    { "split": "train", "expected": true, "query": "Create a reactive store.svelte.ts class for user preferences" },
+    { "split": "train", "expected": true, "query": "How do I use {@attach} instead of use:action in Svelte 5?" },
+    { "split": "train", "expected": true, "query": "Run svelte-autofixer on src/App.svelte" },
+    { "split": "train", "expected": true, "query": "Why is my SvelteSet not triggering an $effect?" },
+    { "split": "train", "expected": false, "query": "Configure @theme OKLCH color tokens in app.css for Tailwind v4" },
+    { "split": "train", "expected": false, "query": "Build an accessible Bits UI v1 Dialog with forceMount transitions" },
+    { "split": "train", "expected": false, "query": "You just used export let again — log that mistake to PITFALLS.md" },
+    { "split": "train", "expected": false, "query": "Check modern-web-guidance for native <dialog> light-dismiss patterns" },
+    { "split": "train", "expected": false, "query": "Write a PostgreSQL RLS policy for Supabase development_logs" },
+    { "split": "train", "expected": false, "query": "Fix visual hierarchy and spacing on this dashboard card" },
+    { "split": "validation", "expected": true, "query": "Check Svelte 5 reactivity in Profile.svelte" },
+    { "split": "validation", "expected": true, "query": "Convert <slot> to {#snippet} in ModalBody.svelte" },
+    { "split": "validation", "expected": true, "query": "How does experimental.async fork() work in Svelte 5?" },
+    { "split": "validation", "expected": true, "query": "Scaffold a new Svelte 5 component with $bindable" },
+    { "split": "validation", "expected": false, "query": "Set up Limbo-Portal View Transitions with flushSync" },
+    { "split": "validation", "expected": false, "query": "File an upstream sveltejs/ai-tools issue for that autofixer miss" },
+    { "split": "validation", "expected": false, "query": "Add a dark mode @custom-variant in Tailwind CSS" },
+    { "split": "validation", "expected": false, "query": "Debug a Chrome extension service worker manifest v3" }
+  ]
+}

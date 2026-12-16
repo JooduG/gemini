@@ -37,45 +37,12 @@
         "version": "1.8.0"
       }
     },
-    "gcalendar": {
-      "enabled": false,
-      "installProvenance": {
-        "installedAt": "2026-12-03T23:39:33.281119300Z"
-      },
-      "installedFrom": {
-        "id": "antigravity-plugins-official/plugin/gcalendar",
-        "marketplace": "antigravity-plugins-official",
-        "version": "0.0.10"
-      }
-    },
-    "gdocs": {
-      "enabled": false,
-      "installProvenance": {
-        "installedAt": "2026-12-03T23:40:50.991039400Z"
-      },
-      "installedFrom": {
-        "id": "antigravity-plugins-official/plugin/gdocs",
-        "marketplace": "antigravity-plugins-official",
-        "version": "0.0.11"
-      }
-    },
     "gdrive": {
-      "enabled": false,
+      "enabled": true,
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/gdrive",
         "marketplace": "antigravity-plugins-official",
         "version": "0.0.13"
-      }
-    },
-    "gmail": {
-      "enabled": false,
-      "installProvenance": {
-        "installedAt": "2026-12-03T23:39:59.923707600Z"
-      },
-      "installedFrom": {
-        "id": "antigravity-plugins-official/plugin/gmail",
-        "marketplace": "antigravity-plugins-official",
-        "version": "0.0.9"
       }
     },
     "google-developer-knowledge": {
@@ -86,28 +53,6 @@
         "id": "antigravity-plugins-official/plugin/google-developer-knowledge",
         "marketplace": "antigravity-plugins-official",
         "version": "1.0.5"
-      }
-    },
-    "gsheets": {
-      "enabled": false,
-      "installProvenance": {
-        "installedAt": "2026-12-03T23:39:31.765755500Z"
-      },
-      "installedFrom": {
-        "id": "antigravity-plugins-official/plugin/gsheets",
-        "marketplace": "antigravity-plugins-official",
-        "version": "0.0.10"
-      }
-    },
-    "gslides": {
-      "enabled": false,
-      "installProvenance": {
-        "installedAt": "2026-12-03T23:40:31.256537400Z"
-      },
-      "installedFrom": {
-        "id": "antigravity-plugins-official/plugin/gslides",
-        "marketplace": "antigravity-plugins-official",
-        "version": "0.0.10"
       }
     },
     "modern-web-guidance-plugin": {
@@ -405,8 +350,8 @@
       ]
     },
     "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
-    "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M526",
-    "orchestratorModel": "MODEL_PLACEHOLDER_M533",
+    "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M527",
+    "orchestratorModel": "MODEL_PLACEHOLDER_M534",
     "permissionGrantsV2Migrated": true,
     "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
     "remoteControlHostname": "becka-super-rocket",

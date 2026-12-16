@@ -1,49 +1,52 @@
-# Credentials and sensitive information
-*_creds.json
-*accounts.json
-oauth_creds.json
-google_accounts.json
-installation_id
-trustedFolders.json
-state.json
-projects.json
+# OS & Editor
+.DS_Store
+.gemini.code-workspace
+.vscode/
 
-# Local profiles and caches
-antigravity-browser-profile/**
+# Antigravity Runtime & Local State
 antigravity-backup/**
-tmp/**
-history/**
-
-# Application binaries and IDE internal data
-antigravity/**
+antigravity-browser-profile/**
 antigravity-cli/**
 antigravity-ide/**
+antigravity/**
+archive/**
 bin/**
-extensions/**
-
-# Node dependencies and lock files
-**/node_modules/**
-**/packages/**
-**/*.lock
-.DS_Store
-
-*mcp_config.json
-**/.vite/**
-.vscode/
-policies/**
-.gemini.code-workspace
-extension_integrity.json
 config/.migrated
 config/projects/**
-config/plugins/**
-!config/plugins/developer-database/**
-!config/plugins/perchance/**
-!config/plugins/svelte/**
-scribbles.md
-archive/**
-**/.bridge-credentials.json
+extension_integrity.json
+extensions/**
+history/**
+installation_id
 logs/**
+policies/**
+projects.json
 sandbox/**
+scribbles.md
+state.json
+tmp/**
+trustedFolders.json
 
-# Generated pull-cache (rebuilt by perchance_pull; do not version)
+# Plugins (ignore all except tracked custom plugins)
+config/plugins/*
+!config/plugins/developer-database/
+!config/plugins/perchance/
+!config/plugins/svelte/
+
+# Dependencies & Build Artifacts
 **/.perchance-mirror/
+**/.vite/**
+**/*.lock
+**/dist/**
+**/node_modules/**
+**/packages/**
+
+# Credentials & Secrets
+*_creds.json
+*accounts.json
+*mcp_config.json
+**/.bridge-credentials.json
+**/.env
+**/.env.*
+!**/.env.example
+google_accounts.json
+oauth_creds.json

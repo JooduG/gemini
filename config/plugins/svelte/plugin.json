@@ -1,0 +1,12 @@
+{
+  "name": "svelte",
+  "displayName": "Svelte 5",
+  "description": "Svelte 5 runesmithing, Bits UI v1 & View Transitions craft, @sveltejs/mcp docs/autofixer, deterministic linting, read-only audit swarm, and interactive Workbench.",
+  "version": "2.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit this .svelte component for Svelte 5 runes compliance and reactivity pitfalls",
+    "Build an accessible Bits UI v1 dialog or select with Svelte 5 snippets",
+    "Run a full Svelte 5 compliance check across src/ and fix all issues"
+  ]
+}

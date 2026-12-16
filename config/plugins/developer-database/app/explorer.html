@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database Explorer</title>
+  <style>/* INLINE_CSS */</style>
+</head>
+<body>
+  <div id="app" class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-title">Database Explorer</span>
+        <span id="health-pill" class="pill pill-muted">Connecting...</span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Database Explorer Views">
+        <button class="tab active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+        <button class="tab" data-tab="vectors" role="tab" aria-selected="false">Vector Index</button>
+        <button class="tab" data-tab="archive" role="tab" aria-selected="false">Cold Storage</button>
+      </nav>
+    </header>
+
+    <main id="panel-overview" class="panel active" role="tabpanel"></main>
+    <main id="panel-vectors" class="panel" role="tabpanel" hidden></main>
+    <main id="panel-archive" class="panel" role="tabpanel" hidden></main>
+  </div>
+  <script type="module">/* INLINE_JS */</script>
+</body>
+</html>
