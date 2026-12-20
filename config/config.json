@@ -70,6 +70,16 @@
     },
     "perchance": {
       "enabled": true
+    },
+    "stitch": {
+      "installProvenance": {
+        "installedAt": "2026-12-20T20:13:44.002716600Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/stitch",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.2.4"
+      }
     }
   },
   "userSettings": {
