@@ -81,6 +81,8 @@ export async function request_clamped_device(
 
 Store large binary weights in **OPFS** rather than Dexie/IndexedDB to avoid structured-clone RAM spikes. Because visitor browsers may evict OPFS under storage pressure, always treat the cache as recoverable and validate byte length (or a small sidecar manifest) before using a cached file.
 
+* **Self-healing invariants:** Always sweep orphaned `${cache_filename}.tmp` on startup, pin exact `expected_bytes` for cache-hit and post-download validation, and evict the cached OPFS entry if `Engine.create()` / `EmbeddingEngine.create()` throws so the next boot self-heals.
+
 ```ts
 export async function fetch_or_load_opfs_model(
   cache_filename: string,

@@ -186,7 +186,8 @@ const embedEngine = await EmbeddingEngine.create({
   backend: Backend.GPU,
   maxInputLength: 512,
 });
-const vector = await embedEngine.computeEmbedding("Input text to embed");
+// Returns { embedding: number[], inputLength, truncatedLength, numChunks } — always unwrap `.embedding`
+const { embedding } = await embedEngine.computeEmbedding("Input text to embed");
 await embedEngine.delete();
 ```
 

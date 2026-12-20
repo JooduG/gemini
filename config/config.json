@@ -353,7 +353,7 @@
       ]
     },
     "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
-    "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M527",
+    "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M558",
     "orchestratorModel": "MODEL_PLACEHOLDER_M534",
     "permissionGrantsV2Migrated": true,
     "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",

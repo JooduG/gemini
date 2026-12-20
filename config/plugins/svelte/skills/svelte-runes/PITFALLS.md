@@ -140,3 +140,10 @@
   </script>
   <Child {id} />
   ```
+
+### `$effect` calling `$state`-mutating `init()` + cleanup (`effect_update_depth_exceeded`)
+
+- **Trigger**: Calling a boot/init function that reads and mutates `$state` inside a Svelte 5 `$effect` with a teardown cleanup.
+- **Wrong Behavior**: `$effect` tracks the `$state` reads, immediately re-runs cleanup on the first write, and enters an infinite synchronous `effect_update_depth_exceeded` loop.
+- **Correct Behavior**: Use `onMount` (never tracks reactive dependencies) or wrap the call in `untrack()` for one-time mount/teardown lifecycles.
+- _(Occurrences: 1)_
