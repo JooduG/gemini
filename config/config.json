@@ -17,6 +17,16 @@
         "version": "1.0.1"
       }
     },
+    "deep-review": {
+      "installProvenance": {
+        "installedAt": "2026-12-23T01:24:20.301640300Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/deep-review",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.2.1"
+      }
+    },
     "developer-database": {
       "enabled": true
     },
@@ -48,6 +58,16 @@
         "version": "0.0.13"
       }
     },
+    "github": {
+      "installProvenance": {
+        "installedAt": "2026-12-23T01:21:54.317417800Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/github",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.18"
+      }
+    },
     "google-developer-knowledge": {
       "installProvenance": {
         "installedAt": "2026-12-16T17:50:52.878636900Z"
@@ -69,16 +89,17 @@
       }
     },
     "perchance": {
-      "enabled": true
+      "enabled": false
     },
     "stitch": {
+      "enabled": false,
       "installProvenance": {
         "installedAt": "2026-12-20T20:13:44.002716600Z"
       },
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/stitch",
         "marketplace": "antigravity-plugins-official",
-        "version": "1.2.4"
+        "version": "1.2.6"
       }
     }
   },
