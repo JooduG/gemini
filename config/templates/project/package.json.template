@@ -1,0 +1,33 @@
+{
+  "private": true,
+  "name": "{{PROJECT_NAME}}",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview --port 8080",
+    "clean": "node -e \"import('node:fs').then(fs => ['build','dist','.eslintcache','.stylelintcache','.prettiercache'].forEach(p => fs.rmSync(p,{recursive:true,force:true})))\"",
+    "test": "vitest run",
+    "sync": "npm run sync:ignores",
+    "sync:ignores": "node scripts/sync-ignores.js",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:md && npm run lint:prettier",
+    "lint:fix": "npm run lint:js:fix && npm run lint:css:fix && npm run lint:md:fix && npm run lint:prettier:fix",
+    "lint:js": "eslint . --cache",
+    "lint:js:fix": "eslint . --fix --cache",
+    "lint:css": "stylelint \"src/**/*.{css,svelte}\" --cache",
+    "lint:css:fix": "stylelint \"src/**/*.{css,svelte}\" --fix --cache",
+    "lint:md": "markdownlint-cli2",
+    "lint:md:fix": "markdownlint-cli2 --fix",
+    "lint:prettier": "prettier --check --cache --cache-location .prettiercache --log-level warn .",
+    "lint:prettier:fix": "prettier --write --cache --cache-location .prettiercache --log-level warn .",
+    "audit": "npm run audit:aislop",
+    "audit:aislop": "aislop ci",
+    "verify": "npm run lint && npm run audit && npm run test",
+    "fix": "npm run sync && npm run lint:fix",
+    "housekeeping": "npm run fix && npm run verify"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

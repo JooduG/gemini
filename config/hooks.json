@@ -1,0 +1,67 @@
+{
+  "destructive-command-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"c:/Users/johng/.gemini/config/hooks/hooks.js\" command-guard",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "mcp-argument-normalizer": {
+    "PreToolUse": [
+      {
+        "matcher": "call_mcp_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"c:/Users/johng/.gemini/config/hooks/hooks.js\" mcp-argument-normalizer",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "grep-truncation-breaker": {
+    "PostToolUse": [
+      {
+        "matcher": "grep_search",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"c:/Users/johng/.gemini/config/hooks/hooks.js\" grep-truncation",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "strike-circuit-breaker": {
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"c:/Users/johng/.gemini/config/hooks/hooks.js\" circuit-breaker",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "workspace-hygiene-gate": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node \"c:/Users/johng/.gemini/config/hooks/hooks.js\" stop-hygiene",
+        "timeout": 15
+      }
+    ]
+  }
+}

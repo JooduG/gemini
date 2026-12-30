@@ -1,0 +1,31 @@
+# Architecture rules (BYO) — template
+# Copy to `.aislop/rules.yml` and replace with your project's own layer boundaries.
+# Multi-rank layered rules below are an EXAMPLE, not universal law.
+
+rules: []
+
+  # Example: zero-dependency leaf config cannot import higher layers
+  # - name: config-no-utils
+  #   type: forbid_import_from_path
+  #   from: "src/config.js"
+  #   forbid: "src/utils/**"
+  #   severity: error
+
+  # Example: domain/core layer cannot import UI
+  # - name: core-no-ui
+  #   type: forbid_import_from_path
+  #   from: "src/core/**"
+  #   forbid: "src/ui/**"
+  #   severity: error
+
+  # Example: peer layers kept mutually isolated
+  # - name: data-no-media
+  #   type: forbid_import_from_path
+  #   from: "src/data/**"
+  #   forbid: "src/media/**"
+  #   severity: error
+  # - name: media-no-data
+  #   type: forbid_import_from_path
+  #   from: "src/media/**"
+  #   forbid: "src/data/**"
+  #   severity: error

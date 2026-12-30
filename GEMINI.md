@@ -44,6 +44,7 @@
 
 - Convert tasks into verifiable goals (reproduce bugs with failing tests before fixing; verify tests pass before and after refactors).
 - For multi-step work, state a bounded numbered plan paired with verification checks (`1. [Step] -> verify: [check]`) and verify with real test/lint execution after the final edit.
+- **Never Test-Edit Away Behavioural Changes**: When wiring up or refactoring code, separate signature/format test failures from behavioural regressions. Report behavioural changes and get explicit user approval before rewriting those test assertions.
 
 ---
 
@@ -98,3 +99,13 @@ Apply when creating new files/symbols or explicitly refactoring (match surroundi
 - **Lead with Substance**: Open directly with assumptions/questions, the bounded verification plan, or the actionable result. Omit filler, sycophancy, and narrative throat-clearing; keep visible lists capped at **5** top items; use matter-of-fact error reporting and concrete time estimates.
 - **Modal Tool Usage**: Use `ask_question` for multi-option design gates; ask trivial yes/no or open-ended questions in plain text.
 - **Actionable Links**: Whenever asking the user to perform a manual step (open a dashboard, edit a config/env file, toggle a plugin), include direct clickable links (`https://...`, `file:///...`, or `customization://<dir>`).
+
+### 4. Architecture & Hygiene Invariants
+
+- **Root-Fix First**: Inspect and repair shared primitives rather than patching symptom workarounds in parent callers.
+- **Global Baselines Over Per-Caller Overrides**: Push shared defaults, resets, and structural baselines to the lowest common layer (base CSS/utility, shared primitive, or canonical config) and delete redundant call-site overrides.
+- **Audit Scope Disambiguation**: Distinguish commitments agreed in the active session from parked backlog or proposals in `ROADMAP.md` or the blueprint vault.
+- **Honest Literals**: Keep non-prose quotas and limits as honest literals, restrict semantic scales to their domain, and ensure every exported constant has an active consumer.
+- **Offline Platform Boundary**: One module owns host/platform detection and offline mocks behind the same interface; no other module probes the environment or implements its own fallback.
+- **Terminology Discipline**: Maintain one canonical name per concept and avoid introducing overloaded words.
+- **Default Document Topology (New Projects)**: Specs in `README.md`, visual tokens in `DESIGN.md`, security in `SECURITY.md`, active deltas in `ROADMAP.md`, release pulses in `CHANGELOG.md`, and parked proposals in the blueprint vault (`references/`) — no top-level `docs/` folder or loose root drafts.

@@ -1,0 +1,54 @@
+{
+  "antigravityignore": ["!**/*.env", "!**/*.git/**", "!**/scratch/**", "!**/templates/**", "!**/test-results/**"],
+  "common": [
+    "*.bak",
+    "*.log",
+    "*.template",
+    "*.tmp",
+    "**/*.lock",
+    ".secrets",
+    "**/.DS_Store",
+    "**/.env*",
+    "**/.*cache",
+    "**/.git/**",
+    "**/cache/**",
+    "**/.next/**",
+    "**/.turbo/**",
+    "**/Thumbs.db",
+    "**/__snapshots__/**",
+    "**/archive/**",
+    "**/build/**",
+    "**/bun.lockb",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/mcp.json",
+    "**/node_modules/**",
+    "**/out/**",
+    "**/pnpm-lock.yaml",
+    "**/scratch/**",
+    "**/templates/**",
+    "**/test-results/**",
+    "**/yarn.lock"
+  ],
+  "gitignore": ["!.env.example", "!package-lock.json", "!**/templates/**", "gha-creds-*.json", "*cache"],
+  "tsconfig": {
+    "exclude": [
+      "**/.agents/**",
+      "**/.git/**",
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/coverage/**",
+      "**/archive/**",
+      "**/scratch/**",
+      "test-results/**",
+      ".secrets",
+      "**/*.lock"
+    ]
+  },
+  "linters": {
+    "aislop": [".agents/**", ".vscode/**"],
+    "eslint": [],
+    "markdownlint": [],
+    "prettier": ["package-lock.json", "tsconfig.json", ".agents/hooks.json"]
+  }
+}

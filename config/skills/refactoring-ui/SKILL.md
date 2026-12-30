@@ -41,6 +41,8 @@ Read only the reference files required for the active task; never load all refer
 | Building 9-shade palettes, saturation decay, HSP hue rotation, cool/warm greys, WCAG contrast flipping or dark-panel text | [references/color-and-accessibility.md](./references/color-and-accessibility.md) |
 | Raised/inset light physics, 5-level two-part shadows, hero photo overlays, icon/screenshot sizing, user-uploaded avatars, empty states, border removal | [references/depth-images-and-polish.md](./references/depth-images-and-polish.md) |
 | Concrete Before -> After transformations for cards, data tables, settings forms, colored alerts, destructive modals, or empty states | [references/component-refactoring-patterns.md](./references/component-refactoring-patterns.md) |
+| Motion 5-lane partition, 4-tier veto cascade, reduced-motion 3-layer model, interaction contracts, streaming a11y, and Undo safety | [references/motion-and-interaction.md](./references/motion-and-interaction.md) |
+| Platform scar tissue (View Transitions, OKLCH, Tailwind v4, void `<input>`, iOS `100dvh`, `content-visibility`, `html` `font-size`) | [PITFALLS.md](./PITFALLS.md) |
 | Bootstrapping greenfield light-mode CSS custom properties or JS token configs | [assets/tokens.css](./assets/tokens.css) or [assets/tokens.json](./assets/tokens.json) |
 
 ## Core Craft Guardrails
@@ -52,7 +54,7 @@ Enforce these rules unless the user's existing design system explicitly mandates
 3. **Constrained scales only**: Use non-linear spacing steps (`>=25%` apart; `4, 8, 12, 16, 24, 32, 48, 64, 96...`) and discrete type stops in `rem` or `px` (avoid `em` for `font-size` except intentional proportional inline `<code>`).
 4. **Unambiguous proximity**: Outer spacing between unrelated groups must strictly exceed inner spacing inside each group.
 5. **Typography legibility locks**: Constrain body paragraphs to `45–75ch`, align mixed inline sizes by `baseline`, left-align blocks longer than `2–3` lines, right-align numeric table columns with `tabular-nums`, pair `text-align: justify` with `hyphens: auto`, and add positive `letter-spacing` (`0.05em–0.1em`) on `text-transform: uppercase`.
-6. **Hierarchy-first actions**: Reserve bold solid fills for the single primary action. Style non-primary destructive actions as secondary or tertiary at rest; apply solid danger red only inside the confirmation dialog where deletion is primary.
+6. **Hierarchy-first actions**: Reserve bold solid fills for the single primary action. Style non-primary destructive actions as secondary or tertiary at rest; apply solid danger red only inside the confirmation dialog where deletion is primary, use explicit verb-noun labels (`Delete item` / `Keep item`, never Yes/No/OK), and always place initial keyboard focus on the non-destructive Cancel/Keep action.
 7. **Media, icons & empty states**: Keep `16–24px` icons near native size inside tinted containers rather than scaling `3–4x`, add a subtle inset hairline overlay on user-uploaded media to prevent edge bleed, and hide inert filters/tabs in empty states.
 8. **Avoid generic clichés**: Skip redundant `Label: Value` stacks when format speaks for itself, identical bordered SaaS cards, gratuitous ALL-CAPS eyebrows above every heading, and trailing arrows on every button.
 

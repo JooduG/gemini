@@ -50,6 +50,16 @@
         "version": "1.8.0"
       }
     },
+    "gdocs": {
+      "installProvenance": {
+        "installedAt": "2026-12-29T23:14:26.983899300Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gdocs",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.12"
+      }
+    },
     "gdrive": {
       "enabled": true,
       "installedFrom": {
@@ -65,7 +75,7 @@
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/github",
         "marketplace": "antigravity-plugins-official",
-        "version": "0.0.18"
+        "version": "0.0.19"
       }
     },
     "google-developer-knowledge": {
@@ -76,6 +86,16 @@
         "id": "antigravity-plugins-official/plugin/google-developer-knowledge",
         "marketplace": "antigravity-plugins-official",
         "version": "1.0.5"
+      }
+    },
+    "gsheets": {
+      "installProvenance": {
+        "installedAt": "2026-12-29T23:14:36.783497500Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gsheets",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.10"
       }
     },
     "modern-web-guidance-plugin": {

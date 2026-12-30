@@ -1,0 +1,12 @@
+# Starter `.aislop/config.yml` template
+# Copy to `.aislop/config.yml` and customize for your repository.
+
+# Uncomment for Svelte 5 projects using runes ($state, $derived, $effect) in .svelte.js/.svelte.ts
+# rules:
+#   "eslint/no-undef": "off"
+
+# Optional ignore paths (prefer keeping in sync with ignores.master.json)
+# ignore:
+#   - ".agents/**"
+#   - "dist/**"
+#   - "build/**"

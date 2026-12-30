@@ -1,4 +1,4 @@
-# Bits UI v1 (Svelte 5) Reference Manual
+# Bits UI (`^2.20.6`, Svelte 5) Reference Manual
 
 Bits UI provides headless, unstyled, ARIA-compliant primitives built natively for Svelte 5 Runes.
 
@@ -21,6 +21,8 @@ Bits UI provides headless, unstyled, ARIA-compliant primitives built natively fo
 7. **Static Positioning Opt-Out**: Use `Select.ContentStatic` to bypass Floating UI auto-positioning when handling alignment manually.
 8. **Functional Scroll Delays**: `Select.ScrollUpButton` and `Select.ScrollDownButton` accept a `delay={(tick) => number}` function to customize auto-scroll acceleration.
 9. **Global Portal Target Overrides**: Wrap component trees in `<BitsConfig defaultPortalTo={targetElement}>` to redirect default portal mounting locations.
+10. **`wrapperProps` Inline `style` Precedence**: Portaled `Tooltip.Content` and `Select.Content` spread inline `style` via `wrapperProps`; use `style:z-index` (or Tailwind `!`) on the `wrapperProps` element rather than a bare `z-*` class that loses specificity.
+11. **`Select.Trigger` Typeahead Focus Handoff**: When embedding a filter `<input>` inside `Select.Content`, `Select.Trigger`'s `domTypeahead` can steal focus back after pointer release. Pair `requestAnimationFrame` focus inside `$effect` (when open) with `Select.Trigger` `onclick` focus handoff and `onkeydown` forwarding printable keys to the input (plus input-level `stopPropagation()`).
 
 ---
 

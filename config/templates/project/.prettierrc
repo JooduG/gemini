@@ -1,0 +1,13 @@
+{
+  "useTabs": false,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "printWidth": 160,
+  "singleAttributePerLine": false,
+  "bracketSameLine": true,
+  "experimentalTernaries": true,
+  "objectWrap": "collapse",
+  "proseWrap": "never",
+  "endOfLine": "lf",
+  "plugins": ["prettier-plugin-sort-package-json", "prettier-plugin-markdown-html"]
+}

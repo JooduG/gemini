@@ -88,6 +88,7 @@ async function runAutofix(args) {
   const info = detectWorkspaceInfo(process.cwd());
   const child = spawn(process.platform === "win32" ? "npx.cmd" : "npx", ["-y", "@sveltejs/mcp"], {
     stdio: ["pipe", "pipe", "pipe"],
+    shell: process.platform === "win32",
   });
 
   let nextId = 1;
