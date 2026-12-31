@@ -28,7 +28,7 @@
       }
     },
     "developer-database": {
-      "enabled": true
+      "enabled": false
     },
     "egm": {
       "installProvenance": {
