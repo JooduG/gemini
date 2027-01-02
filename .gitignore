@@ -4,27 +4,16 @@
 .vscode/
 
 # Antigravity Runtime & Local State
-antigravity-backup/**
 antigravity-browser-profile/**
-antigravity-cli/**
-antigravity-ide/**
 antigravity/**
 archive/**
 bin/**
 config/.migrated
+config/.remote_plugin_sync_state.lock
 config/projects/**
-extension_integrity.json
-extensions/**
-history/**
-installation_id
 logs/**
-policies/**
-projects.json
-sandbox/**
+scratch/**
 scribbles.md
-state.json
-tmp/**
-trustedFolders.json
 
 # Plugins (ignore all except tracked custom plugins)
 config/plugins/*
@@ -48,5 +37,3 @@ config/plugins/*
 **/.env
 **/.env.*
 !**/.env.example
-google_accounts.json
-oauth_creds.json
