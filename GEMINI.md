@@ -55,6 +55,7 @@
 - **Inline Node Scripts**: Avoid `node -e "..."` with nested quotes or `@alias` tokens (PowerShell splats them); pipe single-quoted here-strings via `@' ... '@ | node -`.
 - **Clean UTF-8 (No BOM)**: Write all config, JSON, rule, and markdown files in UTF-8 without a Byte Order Mark (`[PF-006]`).
 - **Serialized Same-File Edits**: Never issue concurrent `edit_file` calls targeting the same file on Windows; serialize same-file edits or batch non-adjacent changes into a single replacement.
+- **Package Manager (`pnpm`)**: Default to `pnpm` (never `npm`) for installing packages and running scripts in Node.js projects unless a repository explicitly uses another package manager.
 
 ---
 
