@@ -137,3 +137,11 @@
 - **Trigger**: Using `run_workflow` `agent(..., type_name="<plugin-agent>")` for file-writing fan-outs, or falling back to `type_name="self"` during plan-execute sessions.
 - **Wrong Behavior (Root Cause)**: Plugin custom agents run read-only in Antigravity, while `type_name="self"` inherits the parent's plan-execute prompt and may exit without calling `finish`.
 - **Correct Behavior (Prevention Rule)**: Keep plugin agents read-only, have them return `{files: [{path, content}]}` via `finish`, and let the Python workflow validate target paths and write files to disk directly.
+
+---
+
+### `[PF-017]` Merging Externally-Maintained Skills into Local Custom Skills (Occurrences: 1)
+
+- **Trigger**: User asks to merge two overlapping or similarly named skills (e.g. `aislop` and `deslop`) to reduce trigger confusion.
+- **Wrong Behavior (Root Cause)**: Folding an externally-maintained third-party skill into a local custom skill directory breaks clean upstream updates and mixes external CLI tooling with local conventions.
+- **Correct Behavior (Prevention Rule)**: Check provenance before merging. Keep externally-maintained skills intact in their own directory and disambiguate the local skill's name and Trigger Triad instead (e.g. `deslop` -> `deslop-prose`).

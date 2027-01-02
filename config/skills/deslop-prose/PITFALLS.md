@@ -32,6 +32,6 @@
 
 ### `[PF-004]` Tampering with Protected Spans (Code, URLs, Frontmatter) (Occurrences: 1)
 
-- **Trigger**: Running `/deslop` in file-edit mode on technical documentation or markdown articles.
+- **Trigger**: Running `/deslop-prose` in file-edit mode on technical documentation or markdown articles.
 - **Wrong Behavior (Root Cause)**: Altering code snippets, command flags, YAML frontmatter keys, link anchors, or quoted illustrative text.
 - **Correct Behavior (Prevention Rule)**: Keep code blocks, inline code, paths, URLs, and YAML frontmatter completely untouched. Confine edits strictly to author prose.

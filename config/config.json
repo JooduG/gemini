@@ -37,7 +37,7 @@
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/egm",
         "marketplace": "antigravity-plugins-official",
-        "version": "0.1.1"
+        "version": "0.2.0"
       }
     },
     "firecrawl": {

@@ -1,6 +1,6 @@
 # Comprehensive AI Writing Pattern Catalog
 
-> **Authority: Tier 3 Reference Leaf for `/deslop`**  
+> **Authority: Tier 3 Reference Leaf for `/deslop-prose`**  
 > *"Every entry lists the tell and the fix. Subtraction and sharpening are in scope; manufactured stance is out."*
 
 ---

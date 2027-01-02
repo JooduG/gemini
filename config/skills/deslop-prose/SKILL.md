@@ -1,11 +1,6 @@
 ---
-name: deslop
-description: >-
-  Audits, deslops, and rewrites documentation, PR summaries, changelogs, and prose
-  to eliminate AI-isms, significance inflation, and formulaic patterns without
-  altering technical claims. Use when the user asks to "deslop", "humanize",
-  "clean up AI writing", or audit prose for machine-sounding text. Do NOT use for
-  modifying source code, logic, or data schemas.
+name: deslop-prose
+description: "Audits, deslops, and rewrites documentation, PR summaries, changelogs, and prose to eliminate AI-isms, significance inflation, and formulaic patterns without altering technical claims. Use when the user asks to \"deslop\", \"humanize\", \"clean up AI writing\", or audit prose for machine-sounding text. Do NOT use for modifying source code, logic, or data schemas (use aislop)."
 ---
 
 # Deslop & Humanize Prose

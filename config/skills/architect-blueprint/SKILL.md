@@ -1,6 +1,6 @@
 ---
 name: architect-blueprint
-description: "Architectural design method for first-principles trade-off synthesis, dialectic evaluation, blast-radius auditing, NEW/EDIT/DELETE slicing (<= 5 files), and a non-canon feature proposal vault (references/). Use when designing subsystems, weighing competing architectures, slicing multi-file migrations, incubating brainstormed ideas, or promoting parked proposals into ROADMAP.md. Do NOT use for editing live production specs (README.md), in-place pruning (prune-expose/prune-execute), or prose cleanup (deslop)."
+description: "Architectural design method for first-principles trade-off synthesis, dialectic evaluation, blast-radius auditing, NEW/EDIT/DELETE slicing (<= 5 files), and a non-canon feature proposal vault (references/). Use when designing subsystems, weighing competing architectures, slicing multi-file migrations, incubating brainstormed ideas, or promoting parked proposals into ROADMAP.md. Do NOT use for editing live production specs (README.md), in-place pruning (prune-expose/prune-execute), or prose cleanup (deslop-prose)."
 ---
 
 # Architect Blueprint & Feature Proposals

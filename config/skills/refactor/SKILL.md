@@ -5,7 +5,7 @@ description: >-
   protocol. Use when refactoring components, eliminating AI-slop duplication, fixing
   root-cause primitives, restructuring tangled modules, or running Context-Free Goldfish
   re-homing. Do NOT use for initial codebase/MCP grounding (use `ground-context`),
-  prose-only deslopping (use `deslop`), or design-doc audits (use `egm-review`).
+  prose-only deslopping (use `deslop-prose`), or design-doc audits (use `egm-review`).
 ---
 
 # Ground-Up Refactoring & Architectural Re-imagining

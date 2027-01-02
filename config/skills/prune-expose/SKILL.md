@@ -1,6 +1,6 @@
 ---
 name: prune-expose
-description: "Read-only complexity audit that exposes over-engineering, dead state, speculative abstractions, unnecessary indirection, and internal defensive boilerplate before pruning. Use when asked to expose bloat, flatten, simplify, or audit a file, module, or directory for pruning candidates. Do NOT use for editing code (prune-execute), ground-up architectural re-imagining (refactor), or prose cleanup (deslop)."
+description: "Read-only complexity audit that exposes over-engineering, dead state, speculative abstractions, unnecessary indirection, and internal defensive boilerplate before pruning. Use when asked to expose bloat, flatten, simplify, or audit a file, module, or directory for pruning candidates. Do NOT use for editing code (prune-execute), ground-up architectural re-imagining (refactor), or prose cleanup (deslop-prose)."
 ---
 
 # Prune Expose (Read-Only Complexity Audit)

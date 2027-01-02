@@ -1,6 +1,6 @@
 ---
 name: prune-execute
-description: "Executes an approved in-place simplification and pruning checklist after a prune-expose audit—deleting dead state, inlining <3-caller wrappers, and merging redundant sibling fragments. Use when applying user-approved cleanup, flattening, or pruning items. Do NOT use for unapproved read-only audits (prune-expose), ground-up module re-imagining or primitive redesigns (refactor), or prose cleanup (deslop)."
+description: "Executes an approved in-place simplification and pruning checklist after a prune-expose audit—deleting dead state, inlining <3-caller wrappers, and merging redundant sibling fragments. Use when applying user-approved cleanup, flattening, or pruning items. Do NOT use for unapproved read-only audits (prune-expose), ground-up module re-imagining or primitive redesigns (refactor), or prose cleanup (deslop-prose)."
 ---
 
 # Prune Execute (Approved Pruning Cutover)
